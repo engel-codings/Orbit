@@ -22,8 +22,8 @@ import kotlin.random.Random
 class Game(context: Context) : World.Listener, Net.Listener {
 
     companion object {
-        const val VERSION_CODE = 22
-        const val VERSION_NAME = "1.5.1"
+        const val VERSION_CODE = 23
+        const val VERSION_NAME = "1.5.2"
         const val W = 1000f
 
         // Knopf-Stile
@@ -161,6 +161,7 @@ class Game(context: Context) : World.Listener, Net.Listener {
     private val bSideFriends = Btn(100, "", S_ROUND, Gfx.I_HEART)
     private val bSideChat = Btn(101, "", S_ROUND, Gfx.I_GLOBE)
     private val bSideLog = Btn(102, "", S_ROUND, Gfx.I_LIST)
+    private val bSideLang = Btn(111, "", S_INVISIBLE)
     private val bSideClan = Btn(103, "", S_ROUND, Gfx.I_CROWN)
     private val bClanB = Btn(104, "", S_GLASS, Gfx.I_CROWN)
     private val bClanCreate = Btn(105, "", S_PRIMARY)
@@ -177,7 +178,7 @@ class Game(context: Context) : World.Listener, Net.Listener {
     private val friendBtns = arrayOf(bBack, bAddFriend)
     private val vsBtns = arrayOf(bVsAgain, bVsBack)
 
-    private val menuBtns = arrayOf(bSideBoard, bSideFriends, bSideChat, bSideClan, bSideLog, bPlay, bEndless, bOnline, bChallenge, bWheel, bChest, bShop, bMissions, bAch, bProfile, bSettings)
+    private val menuBtns = arrayOf(bSideBoard, bSideFriends, bSideChat, bSideClan, bSideLog, bSideLang, bPlay, bEndless, bOnline, bChallenge, bWheel, bChest, bShop, bMissions, bAch, bProfile, bSettings)
     private val playBtns = arrayOf(bPause)
     private val pauseBtns = arrayOf(bResume, bRestart, bQuit)
     private val overBtns = arrayOf(bRevive, bAgain, bLeave)
@@ -489,6 +490,7 @@ class Game(context: Context) : World.Listener, Net.Listener {
         place(bDmDuel, W - 270f, 70f, 230f, 95f)
         place(bSkillBuy, 520f, H - 175f, 410f, 120f)
         for ((k, b) in arrayOf(bSideBoard, bSideFriends, bSideChat, bSideClan, bSideLog).withIndex()) place(b, 30f, playCY() - 360f + k * 122f, 104f, 104f)
+        place(bSideLang, W - 134f, playCY() - 360f, 104f, 104f)
         place(bClanB, 70f, 1420f, 860f, 150f)
         place(bClanCreate, 70f, 600f, 860f, 140f)
         place(bClanJoin, 70f, 770f, 860f, 125f)
@@ -2300,13 +2302,8 @@ class Game(context: Context) : World.Listener, Net.Listener {
             }
             bClanChat.id -> { Net.openClanChat(); go(Screen.DM) }
             bClanLeave.id -> Net.leaveClan()
-            bRow[6].id -> {
-                save.lang = (L.cur + 1) % 3
-                save.flush()
-                L.set(save.lang)
-                applyTexts()
-                buildStats(); buildAch()
-            }
+            bRow[6].id -> cycleLang()
+            bSideLang.id -> { cycleLang(); showToast(L.f(L.LANG_SWITCHED, L.LANG_NAMES[L.cur])) }
             bChallenge.id -> startRun(0, today() * 7919L + 17L, 1)
             bWheel.id -> go(Screen.WHEEL)
             bSpin.id -> startSpin()
@@ -2694,6 +2691,28 @@ class Game(context: Context) : World.Listener, Net.Listener {
 
     // ---------------------------------------------------------------- Menü
 
+    private val LANG_CODES = arrayOf("DE", "EN", "RU")
+
+    private fun cycleLang() {
+        save.lang = (L.cur + 1) % 3
+        save.flush()
+        L.set(save.lang)
+        applyTexts()
+        buildStats(); buildAch()
+    }
+
+    /** Sprachknopf rechts im Hauptmenü: zeigt die aktuelle Sprache, Tippen wechselt DE → EN → RU. */
+    private fun drawLangBtn(c: Canvas) {
+        val b = bSideLang
+        val ins = if (b === pressed) 6f else 0f
+        val cx = b.x + b.w / 2f; val cy = b.y + b.w / 2f
+        val rr = b.w / 2f - 8f - ins
+        gfx.circle(c, cx, cy, rr, Gfx.PANEL, 225)
+        gfx.ring(c, cx, cy, rr, Gfx.ACCENT, 2.5f, 120)
+        gfx.ring(c, cx, cy - rr * 0.05f, rr * 0.62f, Gfx.ACCENT, 1.5f, 70)
+        gfx.text(c, LANG_CODES[L.cur], cx, cy + 12f, 34f, Color.WHITE, maxW = rr * 1.6f)
+    }
+
     private fun drawMenu(c: Canvas) {
         val cx = W / 2f
         gfx.drawBody(c, Levels.B_EARTH, cx, H + 440f, 560f, time, save.lowGfx)
@@ -2701,6 +2720,7 @@ class Game(context: Context) : World.Listener, Net.Listener {
         crownPill(c, 300f)
         starPill(c, save.stars)
         for (b in arrayOf(bSideBoard, bSideFriends, bSideChat, bSideClan, bSideLog)) drawBtn(c, b)
+        drawLangBtn(c)
 
         val ty = H * 0.17f
         if (!save.lowGfx) gfx.glowA(c, gfx.planetGlow[4], cx, ty - 60f, 420f, 150)

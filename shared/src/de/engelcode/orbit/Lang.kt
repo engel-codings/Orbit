@@ -273,6 +273,7 @@ object L {
     val PROFILE_LEVEL = a("Level {0} · {1} Siege", "Level {0} · {1} wins", "Уровень {0} · побед: {1}")
     val PROFILE_GUEST = a("Gast", "Guest", "Гость")
     val SETTINGS_LANG = a("Sprache", "Language", "Язык")
+    val LANG_SWITCHED = a("Sprache: {0}", "Language: {0}", "Язык: {0}")
     val SEARCH = a("Spieler suchen", "Find players", "Найти игроков")
     val SEARCH_HINT = a("Benutzername oder Freundescode", "Username or friend code", "Имя или код друга")
     val MY_CODE = a("Dein Freundescode: {0}", "Your friend code: {0}", "Твой код друга: {0}")
@@ -336,6 +337,7 @@ object L {
     val UPDATES = a("Updates", "Updates", "Обновления")
     val UPDATES_TITLE = a("UPDATE-LOG", "UPDATE LOG", "ЖУРНАЛ ОБНОВЛЕНИЙ")
     val CHANGELOG = arrayOf(
+        arrayOf(a("1.5.2", "1.5.2", "1.5.2"), a("Sprachknopf im Hauptmenü (rechts oben): Tippen wechselt Deutsch → Englisch → Russisch", "Language button in the main menu (top right): tap to switch German → English → Russian", "Кнопка языка в главном меню (справа вверху): нажми, чтобы переключить немецкий → английский → русский")),
         arrayOf(a("1.5.1", "1.5.1", "1.5.1"), a("Perfekte Landungen repariert (direkt auf den Planeten zielen), dritte Krone wieder erreichbar, Übersetzungen ergänzt", "Perfect landings fixed (aim straight at the planet), third crown reachable again, translations completed", "Идеальные посадки исправлены (целься прямо в планету), третья корона снова доступна, переводы дополнены")),
         arrayOf(a("1.5", "1.5", "1.5"), a("3 neue Modi (Überleben, Sternenregen, Marathon), 7-Tage-Belohnungskalender, Wochenend-Bonus, 10 Skins, 6 Spuren, 2 Songs, 11 Erfolge", "3 new modes (Survival, Star rain, Marathon), 7-day reward calendar, weekend bonus, 10 skins, 6 trails, 2 songs, 11 achievements", "3 новых режима (Выживание, Звёздный дождь, Марафон), календарь наград на 7 дней, бонус выходных, 10 скинов, 6 следов, 2 песни, 11 достижений")),
         arrayOf(a("1.4.1", "1.4.1", "1.4.1"), a("Online-Bots mit Fähigkeiten und Extras (Schild, Boost, Bonuspunkte), immer auf dein Level abgestimmt; Web: PC-Modus mit Vollbild und Tastatur", "Online bots with skills and extras (shield, boost, bonus points), always matched to your level; web: PC mode with fullscreen and keyboard", "Онлайн-боты с навыками и бонусами (щит, ускорение, очки) под твой уровень; веб: режим ПК с полным экраном и клавиатурой")),
@@ -435,7 +437,7 @@ object L {
         a("• Fliegt die Kugel genau auf den Planeten zu, zählt es als PERFEKT", "• If the ball flies right at the planet, it counts as PERFECT", "• Если шар летит прямо на планету – это ИДЕАЛЬНО"),
         a("• Perfekt-Serien geben bis zu +5 Punkte pro Landung", "• Perfect streaks give up to +5 points per landing", "• Серии идеальных посадок дают до +5 очков"),
         a("• Dritte Krone im Level wieder erreichbar", "• Third crown in levels reachable again", "• Третья корона в уровнях снова доступна"),
-        a("• Web-PC-Modus: Tastenbeschriftung übersetzt", "• Web PC mode: key labels translated", "• Веб-режим ПК: подписи клавиш переведены")
+        a("• NEU: Sprachknopf rechts oben im Hauptmenü (DE/EN/RU)", "• NEW: language button top right in the main menu (DE/EN/RU)", "• НОВОЕ: кнопка языка справа вверху в главном меню (DE/EN/RU)")
     )
 
     // ------------------------------------------------------------- Missionen & Truhe
