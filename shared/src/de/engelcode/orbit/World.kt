@@ -174,9 +174,15 @@ class World(private val gfx: Gfx) {
     /** Sonnenwind (nur Dimension 4): positive Werte = nach rechts. */
     val windX: Float get() = when (dim) {
         4 -> sin(time * 0.55f) * 330f + sin(time * 1.7f) * 60f
-        9 -> (if (((time / 4f).toInt()) % 2 == 0) 1f else -1f) * 300f + sin(time * 2.2f) * 50f
+        9, 17 -> (if (((time / 4f).toInt()) % 2 == 0) 1f else -1f) * (if (dim == 17) 240f else 300f) + sin(time * 2.2f) * 50f
+        15 -> sin(time * 0.55f) * 260f + sin(time * 1.7f) * 50f
+        13 -> cos(time * 1.1f) * 300f
         else -> 0f
     }
+    /** Dimension 13 (Kreiselwind): Der Wind dreht sich im Kreis – auch nach oben und unten. */
+    val windY: Float get() = if (dim == 13) sin(time * 1.1f) * 300f else 0f
+    private val windy get() = dim == 4 || dim == 9 || dim == 13 || dim == 15 || dim == 17
+    private val portalDim get() = dim == 12 || dim == 18
 
     private val layerPts = Array(3) { FloatArray(0) }
     private val layerDepth = floatArrayOf(0.04f, 0.12f, 0.25f)
@@ -432,6 +438,7 @@ class World(private val gfx: Gfx) {
     var starExtra = 0f
     /** Mini-Modus Sternenregen: zwischen allen Planeten große Sternenbögen. */
     var starRain = false
+    private var portalFx = 0f
     private var launchX = 0f
     private var launchY = 0f
     private var launchVx = 0f
@@ -455,7 +462,10 @@ class World(private val gfx: Gfx) {
     var ghostBoost = false
 
     /** Dimension 7 (Pulsar): Fangzone pulsiert zwischen klein und groß. */
-    fun pulseMul() = if (dim == 7 || dim == 10) 0.7f + 0.45f * (0.5f + 0.5f * sin(time * 2.4f)) else 1f
+    /** Dimension 11 (Gezeiten): Die Schwerkraft schwillt an und ab (Flut und Ebbe). */
+    fun tideMul() = 1f + 0.55f * sin(time * 1.3f)
+
+    fun pulseMul() = if (dim == 7 || dim == 10 || dim == 16) 0.7f + 0.45f * (0.5f + 0.5f * sin(time * 2.4f)) else 1f
 
     private fun spawnWorm(mx: Float, my: Float, y: Float, pr: Float) {
         for (w in worms) if (!w.active) {
@@ -539,7 +549,8 @@ class World(private val gfx: Gfx) {
     private var live = false
 
     fun update(dtIn: Float, playing: Boolean) {
-        val dt = if (dim == 6) dtIn * 1.2f else dtIn
+        if (portalFx > 0f) portalFx -= dtIn
+        val dt = if (dim == 6) dtIn * 1.2f else if (dim == 16) dtIn * 1.3f else dtIn
         live = playing
         time += dt
 
@@ -693,7 +704,7 @@ class World(private val gfx: Gfx) {
             if (d < p.r + CAPTURE * captureMul * pulse) { capture(p, d); return true }
             if (d < 750f) {
                 val k = p.r / 100f
-                val a = GRAVITY * k * k / d2 * (when (dim) { 2 -> -0.55f; 3 -> 0f; 4 -> 0.8f; 5 -> 1.15f; 6 -> 0.9f; 8 -> 1.05f; 9 -> 1.05f; 10 -> 1.1f; else -> 1f })
+                val a = GRAVITY * k * k / d2 * (when (dim) { 2 -> -0.55f; 3 -> 0f; 4 -> 0.8f; 5 -> 1.15f; 6 -> 0.9f; 8 -> 1.05f; 9 -> 1.05f; 10 -> 1.1f; 11 -> tideMul(); 12 -> 1.05f; 14 -> 0f; 15 -> 1.05f; 16 -> 0.95f; 17 -> -0.4f; 18 -> tideMul(); else -> 1f })
                 ax += dx / d * a; ay += dy / d * a
             }
         }
@@ -739,15 +750,22 @@ class World(private val gfx: Gfx) {
                 break
             }
         }
-        if (dim == 4 || dim == 9) ax += windX
+        if (windy) { ax += windX; ay += windY }
         if (dim == 8) ax += (W / 2f - plX) * 1.7f
         if (dim == 10) ax += (W / 2f - plX) * 0.8f
+        if (dim == 15) ax += (W / 2f - plX) * 1.1f
+        if (dim == 18) ax += (W / 2f - plX) * 0.6f
         vx += ax * h; vy += ay * h
         val sp = sqrt(vx * vx + vy * vy)
-        val speed = (if (dim == 3) FLY_SPEED * 1.12f else FLY_SPEED) * speedMul * (if (boostT > 0f) 1.35f else 1f) *
-            (if (dim == 5) max(0.68f, 1f - flyTime * 0.2f) else 1f)
+        val speed = (if (dim == 3 || dim == 14) FLY_SPEED * 1.12f else FLY_SPEED) * speedMul * (if (boostT > 0f) 1.35f else 1f) *
+            (if (dim == 5 || dim == 14) max(0.68f, 1f - flyTime * 0.2f) else 1f)
         if (sp > 0.001f) { vx = vx / sp * speed; vy = vy / sp * speed }
         plX += vx * h; plY += vy * h
+        // Dimension 12 (Portalwelt): Wer seitlich hinausfliegt, kommt auf der anderen Seite wieder herein
+        if (portalDim) {
+            if (plX < -30f) { plX += W + 60f; trailCount = 0; portalFx = 0.4f }
+            else if (plX > W + 30f) { plX -= W + 60f; trailCount = 0; portalFx = 0.4f }
+        }
 
         if (plX < -60f || plX > W + 60f ||
             plY > camY + worldH + 80f || plY < camY - worldH * 1.5f ||
@@ -943,7 +961,14 @@ class World(private val gfx: Gfx) {
                 if (dim == 6) gfx.ring(c, p.x, p.y, p.r + 5f + sin(time * 9f + p.phase) * 3f, 0xFFE040FB.toInt(), 3f, 200)
                 if (dim == 9) gfx.ring(c, p.x, p.y, p.r + 4f, 0xFF90A4AE.toInt(), 4f, 160)
                 if (dim == 10) gfx.ring(c, p.x, p.y, p.r + 6f + sin(time * 3f + p.phase) * 4f, 0xFFFFD54F.toInt(), 3f, 190)
-                if (dim == 7 || dim == 10) {
+                if (dim == 11) gfx.ring(c, p.x, p.y, p.r + CAPTURE * 0.35f * tideMul(), 0xFF26C6DA.toInt(), 3f, (70 + 60 * tideMul()).toInt().coerceAtMost(220))
+                if (dim == 12) gfx.ring(c, p.x, p.y, p.r + 5f, 0xFFFF4081.toInt(), 3f, 180)
+                if (dim >= 13) {
+                    val col = Gfx.DIM_EXTRA_COL[dim - 13]
+                    gfx.ring(c, p.x, p.y, p.r + 5f + sin(time * 3f + p.phase) * 3f, col, 3.5f, 180)
+                    if (dim == 18) gfx.ring(c, p.x, p.y, p.r + CAPTURE * 0.35f * tideMul(), 0xFF26C6DA.toInt(), 2.5f, 130)
+                }
+                if (dim == 7 || dim == 10 || dim == 16) {
                     val pm = pulseMul()
                     gfx.ring(c, p.x, p.y, p.r + CAPTURE * captureMul * pm, 0xFF64FFDA.toInt(), 3f, (60 + 140 * (pm - 0.7f) / 0.45f).toInt())
                 }
@@ -1091,10 +1116,10 @@ class World(private val gfx: Gfx) {
                 // Stil: 0 = automatisch (Dimension + Abschnitt), sonst fest gewählt
                 val pal = when {
                     bgStyle > 0 -> bgStyle
-                    level > 0 && i >= 2 -> ((dim - 1 + Levels.section(level) * 3) % 10) + 1
+                    level > 0 && i >= 2 -> ((dim - 1 + Levels.section(level) * 3) % Levels.DIMS) + 1
                     else -> dim
                 }
-                gfx.glow(c, when (pal) { 2 -> gfx.nebula2[i]; 3 -> gfx.nebula3[i]; 4 -> gfx.nebula4[i]; 5 -> gfx.nebula5[i]; 6 -> gfx.nebula6[i]; 7 -> gfx.nebula7[i]; 8 -> gfx.nebula8[i]; 9 -> gfx.nebula9[i]; 10 -> gfx.nebula10[i]; else -> gfx.nebula[i] }, nebX[i], y, 720f)
+                gfx.glow(c, if (pal >= 13) gfx.nebulaExtra[(pal - 13) % 6][i] else when (pal) { 2 -> gfx.nebula2[i]; 3 -> gfx.nebula3[i]; 4 -> gfx.nebula4[i]; 5 -> gfx.nebula5[i]; 6 -> gfx.nebula6[i]; 7 -> gfx.nebula7[i]; 8 -> gfx.nebula8[i]; 9 -> gfx.nebula9[i]; 10 -> gfx.nebula10[i]; 11 -> gfx.nebula11[i]; 12 -> gfx.nebula12[i]; else -> gfx.nebula[i] }, nebX[i], y, 720f)
             }
         }
         for (sh in shoots) if (sh.active) {
@@ -1120,7 +1145,17 @@ class World(private val gfx: Gfx) {
             c.drawLine(cx - 14f, 0f, cx - 14f, worldH, gfx.line)
             c.drawLine(cx + 14f, 0f, cx + 14f, worldH, gfx.line)
         }
-        if (dim == 4 || dim == 9) {
+        if (portalDim) {
+            // leuchtende Portalränder links und rechts
+            val a = (110 + 60 * sin(time * 3f) + portalFx * 250f).toInt().coerceIn(0, 255)
+            gfx.line.color = 0xFFFF4081.toInt(); gfx.line.strokeWidth = 8f; gfx.line.alpha = a
+            c.drawLine(4f, 0f, 4f, worldH, gfx.line)
+            c.drawLine(W - 4f, 0f, W - 4f, worldH, gfx.line)
+            gfx.line.color = 0xFF7C4DFF.toInt(); gfx.line.strokeWidth = 3f; gfx.line.alpha = a / 2
+            c.drawLine(16f, 0f, 16f, worldH, gfx.line)
+            c.drawLine(W - 16f, 0f, W - 16f, worldH, gfx.line)
+        }
+        if (windy) {
             // sichtbare Windstreifen
             val w = windX
             val len = 40f + kotlin.math.abs(w) * 0.25f

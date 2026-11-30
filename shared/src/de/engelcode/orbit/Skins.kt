@@ -50,6 +50,9 @@ object Skins {
     const val HEXAGRAM = 43
     const val MOONS = 44
     const val SUNBURST = 45
+    const val TIDE = 46
+    const val PORTAL = 47
+    const val INFINITY = 48
 
     // Spur-Stile
     const val T_LINE = 0
@@ -81,6 +84,10 @@ object Skins {
     const val T_DASH = 26
     const val T_TWISTER = 27
     const val T_ORBS = 28
+    const val T_WAVE = 29
+    const val T_CHECKER = 30
+    const val T_SPARKLE = 31
+    const val T_RIBBON = 32
 
     /**
      * reqLevel / reqCrowns: muss zusätzlich zum Preis erreicht sein.
@@ -125,7 +132,9 @@ object Skins {
         79 to (PK_SHIELD to 25), 80 to (PK_STARS to 12), 81 to (PK_REDIRECT to 1), 82 to (PK_AIM to 50),
         83 to (PK_COMBO to 5), 84 to (PK_CAPTURE to 12), 85 to (PK_STARS to 25),
         86 to (PK_MAGNET to 3), 88 to (PK_AIM to 30), 89 to (PK_SHIELD to 20), 91 to (PK_STARS to 15),
-        93 to (PK_COMBO to 4), 94 to (PK_CAPTURE to 10), 95 to (PK_REDIRECT to 2)
+        93 to (PK_COMBO to 4), 94 to (PK_CAPTURE to 10), 95 to (PK_REDIRECT to 2),
+        97 to (PK_MAGNET to 3), 98 to (PK_REDIRECT to 1), 100 to (PK_STARS to 20), 101 to (PK_COMBO to 5),
+        103 to (PK_CAPTURE to 8), 104 to (PK_AIM to 25), 105 to (PK_SHIELD to 25)
     )
 
     val skins = arrayOf(
@@ -224,7 +233,17 @@ object Skins {
         Skin(n("Trabanten", "Satellites", "Спутники"), 5600, c(0xFFF15BB5), c(0xFFF15BB5), MOONS, c(0xFF2EE59D), reqCrowns = 350),
         Skin(n("Sonnenstrahl", "Sunbeam", "Солнечный луч"), 4400, c(0xFFFFD54F), c(0xFFFFB300), SUNBURST, c(0xFFFF7A00), reqLevel = 160),
         Skin(n("Supernova", "Supernova", "Сверхновая"), 9500, c(0xFFFFFFFF), c(0xFFFF1744), SUNBURST, c(0xFFE040FB), reqLevel = 520),
-        Skin(n("Ursprung", "Origin", "Начало"), 0, c(0xFFFFFFFF), c(0xFF64FFDA), HEXAGRAM, c(0xFFE040FB), reqLevel = 600)
+        Skin(n("Ursprung", "Origin", "Начало"), 0, c(0xFFFFFFFF), c(0xFF64FFDA), HEXAGRAM, c(0xFFE040FB), reqLevel = 600),
+        Skin(n("Gezeiten", "Tides", "Приливы"), 3000, c(0xFF4DD0E1), c(0xFF00838F), TIDE, c(0xFF26C6DA), reqLevel = 610),
+        Skin(n("Tiefsee", "Deep sea", "Глубина"), 5200, c(0xFF006978), c(0xFF26C6DA), TIDE, c(0xFF00E5FF), reqLevel = 640),
+        Skin(n("Portal", "Portal", "Портал"), 4000, c(0xFFFF4081), c(0xFF7C4DFF), PORTAL, c(0xFFFF4081), reqLevel = 660),
+        Skin(n("Zwillingsportal", "Twin portal", "Двойной портал"), 7000, c(0xFF7C4DFF), c(0xFF00E5FF), PORTAL, c(0xFF7C4DFF), reqLevel = 690),
+        Skin(n("Unendlich", "Infinite", "Бесконечность"), 6000, c(0xFFFFD54F), c(0xFFFF4081), INFINITY, c(0xFFFFD54F), reqCrowns = 500),
+        Skin(n("Möbius", "Möbius", "Мёбиус"), 8500, c(0xFFE1BEE7), c(0xFF26C6DA), INFINITY, c(0xFFE040FB), reqLevel = 700),
+        Skin(n("Ozeanwelt", "Ocean world", "Мир океана"), 2800, c(0xFF1565C0), c(0xFF4DD0E1), EARTH, c(0xFF80DEEA), reqLevel = 120),
+        Skin(n("Lavaspirale", "Lava spiral", "Лавовая спираль"), 3600, c(0xFFFF3D00), c(0xFFFFB300), SPIRAL, c(0xFFFF6E40), reqLevel = 260),
+        Skin(n("Polarstern", "Pole star", "Полярная звезда"), 5000, c(0xFFE0F7FF), c(0xFF8FD3FF), SUNBURST, c(0xFFBDE8FF), reqLevel = 380),
+        Skin(n("Zenit", "Zenith", "Зенит"), 0, c(0xFFFFFFFF), c(0xFFFF4081), HEXAGRAM, c(0xFF26C6DA), reqLevel = 700)
     )
 
     val trails = arrayOf(
@@ -265,7 +284,11 @@ object Skins {
         Trail(n("Ringe", "Rings", "Кольца"), 2100, c(0xFFF15BB5), T_RINGS, reqCrowns = 200),
         Trail(n("Morse", "Morse", "Морзе"), 900, c(0xFFFFD166), T_DASH),
         Trail(n("Wirbelsturm", "Twister", "Вихрь"), 5200, 0, T_TWISTER, reqLevel = 230),
-        Trail(n("Lichtkugeln", "Light orbs", "Световые шары"), 6200, c(0xFF64FFDA), T_ORBS, reqLevel = 510)
+        Trail(n("Lichtkugeln", "Light orbs", "Световые шары"), 6200, c(0xFF64FFDA), T_ORBS, reqLevel = 510),
+        Trail(n("Welle", "Wave", "Волна"), 1600, c(0xFF26C6DA), T_WAVE, reqLevel = 60),
+        Trail(n("Schachbrett", "Checkerboard", "Шахматка"), 1200, c(0xFFFF4081), T_CHECKER),
+        Trail(n("Funkeln", "Sparkle", "Мерцание"), 3400, c(0xFFFFF59D), T_SPARKLE, reqLevel = 300),
+        Trail(n("Seidenband", "Silk ribbon", "Шёлковая лента"), 7500, c(0xFFE040FB), T_RIBBON, reqLevel = 650)
     )
 
     const val REVIVE_PRICE = 120

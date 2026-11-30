@@ -38,6 +38,8 @@ object Synth {
         Sound.MUSIC6 -> music6()
         Sound.MUSIC7 -> music7()
         Sound.MUSIC8 -> music8()
+        Sound.MUSIC9 -> music9()
+        Sound.MUSIC10 -> music10()
         Sound.EXPLODE -> explode()
         Sound.BOOST -> boost()
         else -> music()
@@ -464,6 +466,58 @@ object Synth {
             else for (m in doubleArrayOf(2.0, 2.52, 3.0)) s += sin(TAU * r * m * dt) * exp(-dt * 6) * att(dt, 0.004) * 0.028
             val f = mel[j % 24]
             s += (sin(TAU * f * dt) + 0.35 * sin(TAU * f * 2 * dt) + 0.1 * sin(TAU * f * 3 * dt)) * exp(-dt * 3.2) * att(dt, 0.005) * 0.05
+            b[i] = s.toFloat()
+        }
+        return b
+    }
+
+    /** Ruhige Tiefsee-Klangfläche mit Echo-Glocken („Tiefseeecho“). */
+    private fun music9(): FloatArray {
+        val len = 16.0
+        val b = buf(len)
+        val pads = arrayOf(doubleArrayOf(146.83, 220.0, 293.66), doubleArrayOf(130.81, 196.0, 261.63), doubleArrayOf(110.0, 164.81, 220.0), doubleArrayOf(123.47, 185.0, 246.94))
+        val bells = doubleArrayOf(587.33, 880.0, 659.25, 783.99, 587.33, 739.99, 659.25, 493.88)
+        for (i in b.indices) {
+            val t = i / SR.toDouble()
+            val bar = (t / 4.0).toInt() % 4
+            val inBar = t - floor(t / 4.0) * 4.0
+            var s = 0.0
+            // weiche Fläche mit langsamem Ein- und Ausblenden je Takt
+            val env = min(1.0, inBar / 0.8) * min(1.0, (4.0 - inBar) / 0.8)
+            for (f in pads[bar]) s += (sin(TAU * f * t) + 0.5 * sin(TAU * f * 1.004 * t)) * 0.022 * env
+            // Glocke alle 2 Sekunden, mit Echo
+            for (echo in 0 until 3) {
+                val te = t - echo * 0.375
+                if (te < 0) continue
+                val j = floor(te / 2.0).toInt()
+                val dt = te - j * 2.0
+                val f = bells[j % 8]
+                s += (sin(TAU * f * dt) + 0.3 * sin(TAU * f * 2.76 * dt)) * exp(-dt * 2.5) * att(dt, 0.004) * 0.05 * (1.0 / (1 + echo * 1.8))
+            }
+            b[i] = s.toFloat()
+        }
+        return b
+    }
+
+    /** Schnelles Arpeggio mit Bass-Puls („Portalpuls“). */
+    private fun music10(): FloatArray {
+        val step = 0.125
+        val len = 128 * step  // 16 s
+        val b = buf(len)
+        val roots = doubleArrayOf(146.83, 116.54, 174.61, 130.81)
+        val arp = doubleArrayOf(1.0, 1.5, 2.0, 2.52, 3.0, 2.52, 2.0, 1.5)
+        for (i in b.indices) {
+            val t = i / SR.toDouble()
+            val j = floor(t / step).toInt()
+            val dt = t - j * step
+            val bar = (j / 32) % 4
+            val r = roots[bar]
+            var s = 0.0
+            val f = r * 2 * arp[j % 8]
+            s += (sin(TAU * f * dt) + 0.4 * sin(TAU * f * 2 * dt + 0.5)) * exp(-dt * 10) * att(dt, 0.002) * 0.05
+            if (j % 2 == 0) s += sin(TAU * r * 0.5 * dt) * exp(-dt * 6) * att(dt, 0.003) * 0.12
+            if (j % 8 == 0) s += sin(TAU * (110 - 260 * dt) * dt) * exp(-dt * 12) * 0.22
+            if (j % 8 == 4) s += sin(TAU * 1800 * dt + sin(TAU * 900 * dt) * 6) * exp(-dt * 30) * 0.05
             b[i] = s.toFloat()
         }
         return b

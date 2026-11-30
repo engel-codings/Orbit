@@ -148,8 +148,26 @@ object L {
         a("Pulsar", "Pulsar", "Пульсар"),
         a("Schwarzes Loch", "Black hole", "Чёрная дыра"),
         a("Sturmfront", "Storm front", "Грозовой фронт"),
-        a("Urknall", "Big Bang", "Большой взрыв")
+        a("Urknall", "Big Bang", "Большой взрыв"),
+        a("Gezeiten", "Tides", "Приливы"),
+        a("Portalwelt", "Portal world", "Мир порталов"),
+        a("Kreiselwind", "Whirlwind", "Вихревой ветер"),
+        a("Eisleere", "Frozen void", "Ледяная пустота"),
+        a("Doppelsonne", "Twin suns", "Двойное солнце"),
+        a("Zeitraffer", "Time warp", "Ускоренное время"),
+        a("Spiegelsturm", "Mirror storm", "Зеркальная буря"),
+        a("Finale", "Finale", "Финал")
     )
+    val DIM_EXTRA_HINT = arrayOf(
+        a("Kreiselwind: Der Wind dreht sich im Kreis!", "Whirlwind: the wind spins in a circle!", "Вихревой ветер: ветер кружит по кругу!"),
+        a("Eisleere: Keine Schwerkraft und die Kälte bremst!", "Frozen void: no gravity and the cold slows you!", "Ледяная пустота: нет гравитации, и холод тормозит!"),
+        a("Doppelsonne: Wind und Sog zur Mitte!", "Twin suns: wind and a pull to the center!", "Двойное солнце: ветер и притяжение к центру!"),
+        a("Zeitraffer: Alles schneller – und die Fangzone pulsiert!", "Time warp: everything faster – and the zone pulses!", "Ускоренное время: всё быстрее – и зона пульсирует!"),
+        a("Spiegelsturm: Planeten stoßen ab und der Wind dreht!", "Mirror storm: planets repel and the wind turns!", "Зеркальная буря: планеты отталкивают, ветер меняется!"),
+        a("Finale: Gezeiten, Portale und Sog – alles auf einmal!", "Finale: tides, portals and pull – all at once!", "Финал: приливы, порталы и притяжение – всё сразу!")
+    )
+    val DIM11_HINT = a("Gezeiten: Die Schwerkraft schwillt an und ab!", "Tides: gravity swells and ebbs!", "Приливы: гравитация то растёт, то слабеет!")
+    val DIM12_HINT = a("Portalwelt: Fliegst du seitlich raus, kommst du drüben wieder rein!", "Portal world: fly off one side, come back on the other!", "Мир порталов: вылетел сбоку – влетишь с другой стороны!")
     val DIM9_HINT = a("Sturmfront: Der Wind dreht alle paar Sekunden!", "Storm front: the wind turns every few seconds!", "Грозовой фронт: ветер меняется каждые несколько секунд!")
     val DIM10_HINT = a("Urknall: Pulsierende Fangzone und Sog zur Mitte!", "Big Bang: pulsing capture zone and pull to the center!", "Большой взрыв: пульсирующая зона и притяжение к центру!")
     val DIM7_HINT = a("Pulsar: Die Fangzone pulsiert – triff den richtigen Moment!", "Pulsar: the capture zone pulses – time it right!", "Пульсар: зона захвата пульсирует – лови момент!")
@@ -167,7 +185,15 @@ object L {
         a("Fangzone pulsiert", "Capture zone pulses", "Зона захвата пульсирует"),
         a("Die Mitte zieht dich an", "The center pulls you", "Центр притягивает"),
         a("Wind wechselt die Richtung", "Wind changes direction", "Ветер меняет направление"),
-        a("Puls und Sog zugleich", "Pulse and pull at once", "Пульс и притяжение сразу")
+        a("Puls und Sog zugleich", "Pulse and pull at once", "Пульс и притяжение сразу"),
+        a("Schwerkraft wie Ebbe und Flut", "Gravity like ebb and flow", "Гравитация как прилив и отлив"),
+        a("Seitenränder sind Portale", "Side edges are portals", "Боковые края – порталы"),
+        a("Wind dreht sich im Kreis", "Wind spins in a circle", "Ветер кружит по кругу"),
+        a("Schwerelos und eisig", "Weightless and icy", "Невесомость и холод"),
+        a("Wind und Sog zur Mitte", "Wind and pull to the center", "Ветер и притяжение к центру"),
+        a("Schneller und pulsierend", "Faster and pulsing", "Быстрее и с пульсом"),
+        a("Abstoßung und Wechselwind", "Repulsion and shifting wind", "Отталкивание и переменный ветер"),
+        a("Alles auf einmal", "Everything at once", "Всё сразу")
     )
     val ENDLESS_TITLE = a("SPIELMODI", "GAME MODES", "РЕЖИМЫ ИГРЫ")
     val ONLINE = a("ONLINE", "ONLINE", "ОНЛАЙН")
@@ -316,13 +342,19 @@ object L {
     val SKILL_REFUND = a("Neuer Fähigkeitenbaum! {0} Sterne erstattet", "New skill tree! {0} stars refunded", "Новое дерево навыков! Возвращено звёзд: {0}")
     val MINI_MODES = a("MINI-MODI", "MINI MODES", "МИНИ-РЕЖИМЫ")
     val MODE_NAMES = arrayOf(a("Sternenjagd", "Star rush", "Звёздная охота"), a("Sprint 25", "Sprint 25", "Спринт 25"), a("Zen", "Zen", "Дзен"),
-        a("Überleben", "Survival", "Выживание"), a("Sternenregen", "Star rain", "Звёздный дождь"), a("Marathon", "Marathon", "Марафон"))
+        a("Überleben", "Survival", "Выживание"), a("Sternenregen", "Star rain", "Звёздный дождь"), a("Marathon", "Marathon", "Марафон"),
+        a("Präzision", "Precision", "Точность"), a("Zufall", "Random", "Случай"), a("Hardcore", "Hardcore", "Хардкор"))
     val MODE_DESC = arrayOf(a("60 Sekunden – so viele Punkte wie möglich", "60 seconds – score as much as you can", "60 секунд – набери максимум очков"),
         a("25 Planeten so schnell wie möglich", "25 planets as fast as possible", "25 планет как можно быстрее"),
         a("Entspannt, ohne Hindernisse und ohne Sterben", "Relaxed, no hazards and no dying", "Спокойно, без препятствий и без смерти"),
         a("Ein Leben – es wird immer schneller", "One life – it keeps getting faster", "Одна жизнь – всё быстрее и быстрее"),
         a("45 Sekunden – Sterne über Sterne sammeln", "45 seconds – collect stars galore", "45 секунд – собирай море звёзд"),
-        a("50 Planeten so schnell wie möglich", "50 planets as fast as possible", "50 планет как можно быстрее"))
+        a("50 Planeten so schnell wie möglich", "50 planets as fast as possible", "50 планет как можно быстрее"),
+        a("Nur perfekte Landungen – ein Fehler und Schluss", "Only perfect landings – one miss and it's over", "Только идеальные посадки – одна ошибка и всё"),
+        a("Eine zufällige Dimension, ein Leben", "A random dimension, one life", "Случайное измерение, одна жизнь"),
+        a("Höchste Dimension, kein Schild, immer schneller", "Highest dimension, no shield, ever faster", "Высшее измерение, без щита, всё быстрее"))
+    val MODE_RESULT_PERFECT = a("{0} perfekte Landungen in Folge", "{0} perfect landings in a row", "Идеальных посадок подряд: {0}")
+    val MODE_HUD_PERFECT = a("PERFEKT: {0}", "PERFECT: {0}", "ИДЕАЛЬНО: {0}")
     val MODE_RESULT_STARS = a("{0} Sterne gesammelt", "{0} stars collected", "Собрано звёзд: {0}")
     val NEW_TAG = a("NEU", "NEW", "НОВОЕ")
     val MODE_RESULT_RUSH = a("{0} Punkte", "{0} points", "{0} очков")
@@ -333,10 +365,12 @@ object L {
     val BG_STYLE = a("Hintergrund", "Background", "Фон")
     val BG_NAMES = arrayOf(a("Automatisch", "Automatic", "Авто"), a("Kosmos", "Cosmos", "Космос"), a("Spiegel", "Mirror", "Зеркало"),
         a("Nullgrav", "Zero-G", "Невесомость"), a("Sonnensturm", "Solar storm", "Солнечная буря"), a("Frost", "Frost", "Мороз"),
-        a("Hyper", "Hyper", "Гипер"), a("Pulsar", "Pulsar", "Пульсар"), a("Abgrund", "Abyss", "Бездна"))
+        a("Hyper", "Hyper", "Гипер"), a("Pulsar", "Pulsar", "Пульсар"), a("Abgrund", "Abyss", "Бездна"),
+        a("Sturm", "Storm", "Буря"), a("Urknall", "Big Bang", "Большой взрыв"), a("Gezeiten", "Tides", "Приливы"), a("Portal", "Portal", "Портал"))
     val UPDATES = a("Updates", "Updates", "Обновления")
     val UPDATES_TITLE = a("UPDATE-LOG", "UPDATE LOG", "ЖУРНАЛ ОБНОВЛЕНИЙ")
     val CHANGELOG = arrayOf(
+        arrayOf(a("1.6", "1.6", "1.6"), a("1000 Level, Dimensionen 11–18 (Gezeiten, Portalwelt, Kreiselwind, Eisleere, Doppelsonne, Zeitraffer, Spiegelsturm, Finale), 40 Himmelskörper, Modi Präzision/Zufall/Hardcore, 48 Fähigkeiten, 10 Skins, 4 Spuren, 2 Songs, 4 Hintergründe, 13 Erfolge", "1000 levels, dimensions 11–18 (Tides, Portal world, Whirlwind, Frozen void, Twin suns, Time warp, Mirror storm, Finale), 40 celestial bodies, modes Precision/Random/Hardcore, 48 skills, 10 skins, 4 trails, 2 songs, 4 backgrounds, 13 achievements", "1000 уровней, измерения 11–18 (Приливы, Мир порталов, Вихревой ветер, Ледяная пустота, Двойное солнце, Ускоренное время, Зеркальная буря, Финал), 40 небесных тел, режимы Точность/Случай/Хардкор, 48 навыков, 10 скинов, 4 следа, 2 песни, 4 фона, 13 достижений")),
         arrayOf(a("1.5.2", "1.5.2", "1.5.2"), a("Sprachknopf im Hauptmenü (rechts oben): Tippen wechselt Deutsch → Englisch → Russisch", "Language button in the main menu (top right): tap to switch German → English → Russian", "Кнопка языка в главном меню (справа вверху): нажми, чтобы переключить немецкий → английский → русский")),
         arrayOf(a("1.5.1", "1.5.1", "1.5.1"), a("Perfekte Landungen repariert (direkt auf den Planeten zielen), dritte Krone wieder erreichbar, Übersetzungen ergänzt", "Perfect landings fixed (aim straight at the planet), third crown reachable again, translations completed", "Идеальные посадки исправлены (целься прямо в планету), третья корона снова доступна, переводы дополнены")),
         arrayOf(a("1.5", "1.5", "1.5"), a("3 neue Modi (Überleben, Sternenregen, Marathon), 7-Tage-Belohnungskalender, Wochenend-Bonus, 10 Skins, 6 Spuren, 2 Songs, 11 Erfolge", "3 new modes (Survival, Star rain, Marathon), 7-day reward calendar, weekend bonus, 10 skins, 6 trails, 2 songs, 11 achievements", "3 новых режима (Выживание, Звёздный дождь, Марафон), календарь наград на 7 дней, бонус выходных, 10 скинов, 6 следов, 2 песни, 11 достижений")),
@@ -393,7 +427,7 @@ object L {
     val ITEM_UPG = a("{0} – Stufe {1}", "{0} – level {1}", "{0} – уровень {1}")
     val MAX = a("MAX", "MAX", "МАКС")
     val ENDLESS_LOCKED = a("Erreiche zuerst Level {0}", "Reach level {0} first", "Сначала дойди до уровня {0}")
-    val MUSIC_TRACKS = arrayOf(a("Kosmos", "Cosmos", "Космос"), a("Puls", "Pulse", "Пульс"), a("Nebel", "Nebula", "Туманность"), a("Arcade", "Arcade", "Аркада"), a("Galaxie", "Galaxy", "Галактика"), a("Sternenstaub", "Stardust", "Звёздная пыль"), a("Neonfahrt", "Neon drive", "Неоновая поездка"), a("Sternenwalzer", "Star waltz", "Звёздный вальс"))
+    val MUSIC_TRACKS = arrayOf(a("Kosmos", "Cosmos", "Космос"), a("Puls", "Pulse", "Пульс"), a("Nebel", "Nebula", "Туманность"), a("Arcade", "Arcade", "Аркада"), a("Galaxie", "Galaxy", "Галактика"), a("Sternenstaub", "Stardust", "Звёздная пыль"), a("Neonfahrt", "Neon drive", "Неоновая поездка"), a("Sternenwalzer", "Star waltz", "Звёздный вальс"), a("Tiefseeecho", "Deep sea echo", "Эхо глубин"), a("Portalpuls", "Portal pulse", "Пульс портала"))
     val DIM3_HINT = a("Die Leere: keine Schwerkraft – ziele genau!", "The Void: no gravity – aim precisely!", "Пустота: нет гравитации – целься точно!")
     val DIM2_HINT = a("Spiegelwelt: Planeten stoßen dich ab!", "Mirror world: planets push you away!", "Зеркальный мир: планеты отталкивают тебя!")
 
@@ -432,12 +466,12 @@ object L {
     val DAILY_DAY = a("Tag {0} in Folge", "Day {0} in a row", "День {0} подряд")
     val NEWS_TITLE = a("Neu in Version {0}", "New in version {0}", "Новое в версии {0}")
     val NEWS = arrayOf(
-        a("• Perfekte Landungen funktionieren jetzt endlich!", "• Perfect landings finally work now!", "• Идеальные посадки наконец работают!"),
-        a("• So geht's: direkt auf den Planeten zielen", "• How: aim straight at the planet", "• Как: целься прямо в планету"),
-        a("• Fliegt die Kugel genau auf den Planeten zu, zählt es als PERFEKT", "• If the ball flies right at the planet, it counts as PERFECT", "• Если шар летит прямо на планету – это ИДЕАЛЬНО"),
-        a("• Perfekt-Serien geben bis zu +5 Punkte pro Landung", "• Perfect streaks give up to +5 points per landing", "• Серии идеальных посадок дают до +5 очков"),
-        a("• Dritte Krone im Level wieder erreichbar", "• Third crown in levels reachable again", "• Третья корона в уровнях снова доступна"),
-        a("• NEU: Sprachknopf rechts oben im Hauptmenü (DE/EN/RU)", "• NEW: language button top right in the main menu (DE/EN/RU)", "• НОВОЕ: кнопка языка справа вверху в главном меню (DE/EN/RU)")
+        a("• 1000 Level! 8 neue Dimensionen (11–18)", "• 1000 levels! 8 new dimensions (11–18)", "• 1000 уровней! 8 новых измерений (11–18)"),
+        a("• 3 neue Modi: Präzision, Zufall, Hardcore", "• 3 new modes: Precision, Random, Hardcore", "• 3 новых режима: Точность, Случай, Хардкор"),
+        a("• Fähigkeitenbaum: 11 neue Fähigkeiten (48 insgesamt)", "• Skill tree: 11 new skills (48 in total)", "• Дерево навыков: 11 новых навыков (всего 48)"),
+        a("• 10 neue Skins mit 3 neuen Formen, 4 neue Spuren", "• 10 new skins with 3 new shapes, 4 new trails", "• 10 новых скинов с 3 новыми формами, 4 новых следа"),
+        a("• 2 neue Songs, 4 neue Hintergründe", "• 2 new songs, 4 new backgrounds", "• 2 новые песни, 4 новых фона"),
+        a("• 13 neue Erfolge und 40 neue Himmelskörper", "• 13 new achievements and 40 new celestial bodies", "• 13 новых достижений и 40 новых небесных тел")
     )
 
     // ------------------------------------------------------------- Missionen & Truhe

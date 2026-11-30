@@ -30,6 +30,10 @@ object Achievements {
     private const val LOGIN = 23
     private const val TRAILS = 24
     private const val COMBO = 25
+    private const val PRECISION = 26
+    private const val RANDOMM = 27
+    private const val HARD = 28
+    private const val TREE = 29
 
     class Ach(private val titles: Array<String>, val kind: Int, val goal: Int, val reward: Int) {
         val title: String get() = titles[L.cur]
@@ -108,7 +112,20 @@ object Achievements {
         Ach(n("Skin-Legende", "Skin legend", "Легенда скинов"), SKINS, 80, 800),
         Ach(n("Spurensucher", "Trail seeker", "Следопыт"), TRAILS, 20, 300),
         Ach(n("Combo-König", "Combo king", "Король комбо"), COMBO, 15, 200),
-        Ach(n("Combo-Gott", "Combo god", "Бог комбо"), COMBO, 30, 500)
+        Ach(n("Combo-Gott", "Combo god", "Бог комбо"), COMBO, 30, 500),
+        Ach(n("Gezeitenreiter", "Tide rider", "Покоритель приливов"), LEVEL, 650, 3000),
+        Ach(n("Am Zenit", "At the zenith", "В зените"), LEVEL, 700, 10000),
+        Ach(n("Sturmbezwinger", "Storm tamer", "Укротитель бурь"), LEVEL, 800, 12000),
+        Ach(n("Zeitreisender", "Time traveller", "Путешественник во времени"), LEVEL, 900, 15000),
+        Ach(n("Tausend Sterne", "A thousand stars", "Тысяча звёзд"), LEVEL, 1000, 25000),
+        Ach(n("Scharfschütze", "Sharpshooter", "Снайпер"), PRECISION, 10, 300),
+        Ach(n("Chirurg", "Surgeon", "Хирург"), PRECISION, 25, 800),
+        Ach(n("Glückspilz", "Lucky one", "Везунчик"), RANDOMM, 30, 300),
+        Ach(n("Eiserner Wille", "Iron will", "Железная воля"), HARD, 40, 600),
+        Ach(n("Halber Baum", "Half a tree", "Пол-дерева"), TREE, 24, 1000),
+        Ach(n("Weltenbaum", "World tree", "Мировое древо"), TREE, 48, 5000),
+        Ach(n("Skin-Kaiser", "Skin emperor", "Император скинов"), SKINS, 100, 2000),
+        Ach(n("Spurenmeister", "Trail master", "Мастер следов"), TRAILS, 35, 1000)
     )
 
     private val DESC = arrayOf(
@@ -137,7 +154,11 @@ object Achievements {
         n("Beende einen Marathon", "Finish a marathon", "Заверши марафон"),
         n("Hol dir an {0} Tagen die Tagesbelohnung", "Claim the daily reward on {0} days", "Забери ежедневную награду {0} дней"),
         n("Besitze {0} Spuren", "Own {0} trails", "Собери {0} следов"),
-        n("Schaffe eine {0}er-Combo", "Reach a {0} combo", "Сделай комбо из {0}")
+        n("Schaffe eine {0}er-Combo", "Reach a {0} combo", "Сделай комбо из {0}"),
+        n("{0} perfekte Landungen im Modus Präzision", "{0} perfect landings in Precision mode", "{0} идеальных посадок в режиме «Точность»"),
+        n("{0} Punkte im Modus Zufall", "{0} points in Random mode", "{0} очков в режиме «Случай»"),
+        n("{0} Punkte im Modus Hardcore", "{0} points in Hardcore mode", "{0} очков в режиме «Хардкор»"),
+        n("Lerne {0} Fähigkeiten im Baum", "Learn {0} skills in the tree", "Изучи {0} навыков в дереве")
     )
     private val FIRST_PLANET = n("Erreiche deinen ersten Planeten", "Reach your first planet", "Достигни первой планеты")
 
@@ -173,6 +194,10 @@ object Achievements {
         LOGIN -> s.loginDays
         TRAILS -> s.ownedTrails.countOneBits() + s.ownedTrails2.countOneBits()
         COMBO -> s.bestCombo
+        PRECISION -> s.modeBest[6]
+        RANDOMM -> s.modeBest[7]
+        HARD -> s.modeBest[8]
+        TREE -> s.skillTreeL.countOneBits()
         else -> (s.playTime / 60f).toInt()
     }
 

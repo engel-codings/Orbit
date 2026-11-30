@@ -822,7 +822,7 @@ object Net {
     fun startBot(n: String, tier: Int, skills: Int = 0, level: Int = 0, best: Int = 0,
                  speed: Float = 0f, bonus: Float = 0f, shieldPct: Int = 0,
                  boostStart: Float = 0f, boostLen: Float = 0f, skip: Int = 0) {
-        val power = 0.55f * min(skills, 37) / 37f + 0.45f * min(level, 600) / 600f
+        val power = 0.55f * min(skills, 48) / 48f + 0.45f * min(level, 700) / 700f
         var t = when (tier) { 0 -> 5 + Random.nextInt(8); 1 -> 10 + Random.nextInt(12); else -> 18 + Random.nextInt(14) } * (1f + 1.1f * power)
         if (best > 5) {
             val anchor = best * when (tier) { 0 -> 0.55f; 1 -> 0.8f; else -> 1.0f }
@@ -839,8 +839,8 @@ object Net {
         botT = 0f; botNext = 2.5f; botTarget = max(5, t.toInt()); botCaps = 0
         botBoostNext = 12f + Random.nextFloat() * 8f
         botBoostT = boostStart
-        botLevel = if (level <= 0) 1 else (level + Random.nextInt(-6, 7)).coerceIn(1, 600)
-        botSkills = if (skills <= 0) 0 else (skills + Random.nextInt(-1, 2)).coerceIn(0, 37)
+        botLevel = if (level <= 0) 1 else (level + Random.nextInt(-6, 7)).coerceIn(1, Levels.COUNT)
+        botSkills = if (skills <= 0) 0 else (skills + Random.nextInt(-1, 2)).coerceIn(0, 48)
         botTag = 0; botTagT = 0f
         if (boostStart > 0f) botTagSet(2)
     }

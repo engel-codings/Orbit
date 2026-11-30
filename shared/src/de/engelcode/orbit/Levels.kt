@@ -8,7 +8,7 @@ import kotlin.math.min
  */
 object Levels {
 
-    const val COUNT = 600
+    const val COUNT = 1000
 
     // Himmelskörper
     const val B_NONE = 0
@@ -73,6 +73,19 @@ object Levels {
     const val B_GENESIS = 59
     const val B_BIGBANG2 = 60
     const val B_ORIGIN = 61
+    const val B_TIDEMOON = 62
+    const val B_WAVESTAR = 63
+    const val B_CORAL = 64
+    const val B_DEEPSEA = 65
+    const val B_MAELSTROM = 66
+    const val B_PORTAL = 67
+    const val B_TWINGATE = 68
+    const val B_MIRRORCORE = 69
+    const val B_LOOP = 70
+    const val B_ZENITH = 71
+    /** 1.6: Himmelskörper 72–101 (Dimension 13–18) werden prozedural gezeichnet. */
+    const val B_PROC_FROM = 72
+    const val B_LAST = 101
 
     private val bodyNames = arrayOf(
         arrayOf("", "", ""),
@@ -136,13 +149,55 @@ object Levels {
         arrayOf("PRISMA", "PRISM", "ПРИЗМА"),
         arrayOf("GENESIS", "GENESIS", "ГЕНЕЗИС"),
         arrayOf("SCHÖPFUNGSFUNKE", "SPARK OF CREATION", "ИСКРА ТВОРЕНИЯ"),
-        arrayOf("URSPRUNG", "ORIGIN", "ИСТОК")
+        arrayOf("URSPRUNG", "ORIGIN", "ИСТОК"),
+        arrayOf("GEZEITENMOND", "TIDE MOON", "ПРИЛИВНАЯ ЛУНА"),
+        arrayOf("WELLENSTERN", "WAVE STAR", "ВОЛНОВАЯ ЗВЕЗДА"),
+        arrayOf("KORALLENNEBEL", "CORAL NEBULA", "КОРАЛЛОВАЯ ТУМАННОСТЬ"),
+        arrayOf("TIEFSEEPLANET", "DEEP SEA PLANET", "ГЛУБОКОВОДНАЯ ПЛАНЕТА"),
+        arrayOf("MAHLSTROM", "MAELSTROM", "МАЛЬСТРЕМ"),
+        arrayOf("PORTALRING", "PORTAL RING", "КОЛЬЦО ПОРТАЛА"),
+        arrayOf("ZWILLINGSTOR", "TWIN GATE", "ВРАТА БЛИЗНЕЦОВ"),
+        arrayOf("SPIEGELKERN", "MIRROR CORE", "ЗЕРКАЛЬНОЕ ЯДРО"),
+        arrayOf("ENDLOSSCHLEIFE", "ENDLESS LOOP", "БЕСКОНЕЧНАЯ ПЕТЛЯ"),
+        arrayOf("ZENIT", "ZENITH", "ЗЕНИТ"),
+        arrayOf("NEBELKREISEL", "FOG SPINNER", "ТУМАННЫЙ ВОЛЧОК"),
+        arrayOf("WINDHARFE", "WIND HARP", "ВЕТРЯНАЯ АРФА"),
+        arrayOf("STURMSPIRALE", "STORM SPIRAL", "ШТОРМОВАЯ СПИРАЛЬ"),
+        arrayOf("WIRBELKRONE", "WHIRL CROWN", "ВИХРЕВАЯ КОРОНА"),
+        arrayOf("ORKANHERZ", "HURRICANE HEART", "СЕРДЦЕ УРАГАНА"),
+        arrayOf("FROSTLEERE", "FROST VOID", "МОРОЗНАЯ ПУСТОТА"),
+        arrayOf("EISSPLITTER", "ICE SHARD", "ЛЕДЯНОЙ ОСКОЛОК"),
+        arrayOf("KRISTALLGRAB", "CRYSTAL TOMB", "ХРУСТАЛЬНАЯ ГРОБНИЦА"),
+        arrayOf("POLARNACHT", "POLAR NIGHT", "ПОЛЯРНАЯ НОЧЬ"),
+        arrayOf("EWIGES EIS", "ETERNAL ICE", "ВЕЧНЫЙ ЛЁД"),
+        arrayOf("ZWILLINGSSONNE", "TWIN SUN", "СОЛНЦЕ-БЛИЗНЕЦ"),
+        arrayOf("GLUTPAAR", "EMBER PAIR", "ПЫЛАЮЩАЯ ПАРА"),
+        arrayOf("SONNENTANZ", "SUN DANCE", "ТАНЕЦ СОЛНЦ"),
+        arrayOf("DOPPELFEUER", "DOUBLE FIRE", "ДВОЙНОЙ ОГОНЬ"),
+        arrayOf("SONNENTHRON", "SUN THRONE", "СОЛНЕЧНЫЙ ТРОН"),
+        arrayOf("CHRONOSTERN", "CHRONO STAR", "ХРОНОЗВЕЗДА"),
+        arrayOf("SANDUHRNEBEL", "HOURGLASS NEBULA", "ТУМАННОСТЬ ПЕСОЧНЫХ ЧАСОВ"),
+        arrayOf("ZEITSPIRALE", "TIME SPIRAL", "СПИРАЛЬ ВРЕМЕНИ"),
+        arrayOf("TAKTGEBER", "PACEMAKER", "ЗАДАЮЩИЙ РИТМ"),
+        arrayOf("ZEITKRONE", "TIME CROWN", "КОРОНА ВРЕМЕНИ"),
+        arrayOf("SPIEGELSPLITTER", "MIRROR SHARD", "ЗЕРКАЛЬНЫЙ ОСКОЛОК"),
+        arrayOf("ZERRBILD", "DISTORTION", "ИСКАЖЕНИЕ"),
+        arrayOf("SPIEGELORKAN", "MIRROR HURRICANE", "ЗЕРКАЛЬНЫЙ УРАГАН"),
+        arrayOf("UMKEHRSTERN", "REVERSE STAR", "ЗВЕЗДА-ПЕРЕВЁРТЫШ"),
+        arrayOf("GLASKRONE", "GLASS CROWN", "СТЕКЛЯННАЯ КОРОНА"),
+        arrayOf("LETZTES LICHT", "LAST LIGHT", "ПОСЛЕДНИЙ СВЕТ"),
+        arrayOf("ALLSTERN", "ALL-STAR", "ВСЕЗВЕЗДА"),
+        arrayOf("KOSMISCHES TOR", "COSMIC GATE", "КОСМИЧЕСКИЕ ВРАТА"),
+        arrayOf("UNENDLICHER KREIS", "INFINITE CIRCLE", "БЕСКОНЕЧНЫЙ КРУГ"),
+        arrayOf("TAUSEND STERNE", "THOUSAND STARS", "ТЫСЯЧА ЗВЁЗД")
     )
 
     fun bodyName(b: Int): String = bodyNames[b][L.cur]
 
     /** 1 = unser Universum (1–150), 2 = Spiegelwelt (151–200), 3 = Die Leere (201–250). */
     fun dimension(level: Int) = when {
+        level > 650 -> min(18, 12 + (level - 651) / 50)
+        level > 600 -> 11
         level > 550 -> 10
         level > 500 -> 9
         level > 450 -> 8
@@ -163,9 +218,11 @@ object Levels {
     const val DIM8_FROM = 451
     const val DIM9_FROM = 501
     const val DIM10_FROM = 551
-    const val DIMS = 10
+    const val DIM11_FROM = 601
+    const val DIM12_FROM = 651
+    const val DIMS = 18
     /** Ab welchem geschafften Level ist der Endlos-Modus einer Dimension frei? */
-    val DIM_UNLOCK = intArrayOf(0, 150, 200, 250, 300, 350, 400, 450, 500, 550)
+    val DIM_UNLOCK = intArrayOf(0, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950)
 
     /** Abschnitt 0..19 (je 10 Level). */
     fun section(level: Int) = (level - 1) / 10

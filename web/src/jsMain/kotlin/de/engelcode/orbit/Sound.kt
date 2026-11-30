@@ -34,8 +34,10 @@ class Sound(context: Context, private val save: Save) {
         const val MUSIC6 = 21
         const val MUSIC7 = 22
         const val MUSIC8 = 23
-        const val COUNT = 24
-        fun trackId(t: Int) = when (t) { 1 -> MUSIC2; 2 -> MUSIC3; 3 -> MUSIC4; 4 -> MUSIC5; 5 -> MUSIC6; 6 -> MUSIC7; 7 -> MUSIC8; else -> MUSIC }
+        const val MUSIC9 = 24
+        const val MUSIC10 = 25
+        const val COUNT = 26
+        fun trackId(t: Int) = when (t) { 1 -> MUSIC2; 2 -> MUSIC3; 3 -> MUSIC4; 4 -> MUSIC5; 5 -> MUSIC6; 6 -> MUSIC7; 7 -> MUSIC8; 8 -> MUSIC9; 9 -> MUSIC10; else -> MUSIC }
         private const val MUSIC_VOL = 0.35
 
         private var instance: Sound? = null

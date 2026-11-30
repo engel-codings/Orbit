@@ -22,6 +22,17 @@ import kotlin.math.sqrt
 class Gfx(context: Context) {
 
     companion object {
+        /** Farben der Dimensionen 13–18: Kreiselwind, Eisleere, Doppelsonne, Zeitraffer, Spiegelsturm, Finale. */
+        val DIM_EXTRA_COL = intArrayOf(0xFF80CBC4.toInt(), 0xFFB3E5FC.toInt(), 0xFFFFAB40.toInt(), 0xFFB388FF.toInt(), 0xFFE0E0E0.toInt(), 0xFFFFD740.toInt())
+        /** Je Himmelskörper 72–101: Hauptfarbe, Zweitfarbe (pro Dimension 5 Körper). */
+        val PROC_COL = intArrayOf(
+            0xFF80CBC4.toInt(), 0xFF004D40.toInt(), 0xFF4DB6AC.toInt(), 0xFFE0F2F1.toInt(), 0xFF26A69A.toInt(), 0xFFA7FFEB.toInt(), 0xFF00897B.toInt(), 0xFFB2DFDB.toInt(), 0xFF64FFDA.toInt(), 0xFF00695C.toInt(),
+            0xFFB3E5FC.toInt(), 0xFF01579B.toInt(), 0xFFE1F5FE.toInt(), 0xFF4FC3F7.toInt(), 0xFF81D4FA.toInt(), 0xFF0D47A1.toInt(), 0xFF263238.toInt(), 0xFFB3E5FC.toInt(), 0xFFFFFFFF.toInt(), 0xFF4FC3F7.toInt(),
+            0xFFFFAB40.toInt(), 0xFFFF6D00.toInt(), 0xFFFFD180.toInt(), 0xFFDD2C00.toInt(), 0xFFFFE57F.toInt(), 0xFFFF9100.toInt(), 0xFFFF3D00.toInt(), 0xFFFFD740.toInt(), 0xFFFFC400.toInt(), 0xFFBF360C.toInt(),
+            0xFFB388FF.toInt(), 0xFF311B92.toInt(), 0xFFD1C4E9.toInt(), 0xFF7C4DFF.toInt(), 0xFF9575CD.toInt(), 0xFFEA80FC.toInt(), 0xFF6200EA.toInt(), 0xFFB388FF.toInt(), 0xFFE040FB.toInt(), 0xFF4A148C.toInt(),
+            0xFFE0E0E0.toInt(), 0xFF424242.toInt(), 0xFFFFFFFF.toInt(), 0xFF90A4AE.toInt(), 0xFFCFD8DC.toInt(), 0xFF37474F.toInt(), 0xFFB0BEC5.toInt(), 0xFFFFFFFF.toInt(), 0xFFECEFF1.toInt(), 0xFF78909C.toInt(),
+            0xFFFFD740.toInt(), 0xFFFF4081.toInt(), 0xFFFFFFFF.toInt(), 0xFF26C6DA.toInt(), 0xFFFF4081.toInt(), 0xFF7C4DFF.toInt(), 0xFF64FFDA.toInt(), 0xFFFFD740.toInt(), 0xFFFFFFFF.toInt(), 0xFFFFD740.toInt()
+        )
         const val BG = 0xFF070A16.toInt()
         const val PANEL = 0xFF121833.toInt()
         const val PANEL2 = 0xFF1E2650.toInt()
@@ -170,8 +181,16 @@ class Gfx(context: Context) {
         makeGlow(0xFF90A4AE.toInt(), 0xA0), makeGlow(0xFF4FC3F7.toInt(), 0xA0), makeGlow(0xFFB0BEC5.toInt(), 0x90),
         makeGlow(0xFF4FC3F7.toInt(), 0xB0), makeGlow(0xFFECEFF1.toInt(), 0xC0),
         makeGlow(0xFFFFD54F.toInt(), 0xB0), makeGlow(0xFFFF6E40.toInt(), 0xB0), makeGlow(0xFFE040FB.toInt(), 0xB0),
-        makeGlow(0xFFFFFFFF.toInt(), 0xC0), makeGlow(0xFFFFD54F.toInt(), 0xF0)
+        makeGlow(0xFFFFFFFF.toInt(), 0xC0), makeGlow(0xFFFFD54F.toInt(), 0xF0),
+        makeGlow(0xFF80DEEA.toInt(), 0xA0), makeGlow(0xFF26C6DA.toInt(), 0xB0), makeGlow(0xFFFF8A80.toInt(), 0xA0),
+        makeGlow(0xFF006064.toInt(), 0xC0), makeGlow(0xFF00E5FF.toInt(), 0xC0),
+        makeGlow(0xFFFF4081.toInt(), 0xB0), makeGlow(0xFF7C4DFF.toInt(), 0xB0), makeGlow(0xFFE1BEE7.toInt(), 0xB0),
+        makeGlow(0xFFFF4081.toInt(), 0xC0), makeGlow(0xFFFFFFFF.toInt(), 0xF0),
+        *Array(30) { makeGlow(PROC_COL[it * 2], if (it % 5 == 4) 0xE0 else 0xA0) }
     )
+    val nebulaExtra = Array(6) { d ->
+        arrayOf(makeGlow(PROC_COL[d * 10], 0x40), makeGlow(PROC_COL[d * 10 + 1], 0x55), makeGlow(PROC_COL[d * 10 + 4], 0x28), makeGlow(PROC_COL[d * 10 + 6], 0x40))
+    }
     val nebula5 = arrayOf(
         makeGlow(0xFF8FD3FF.toInt(), 0x40), makeGlow(0xFF1E5EFF.toInt(), 0x40),
         makeGlow(0xFFE0F7FF.toInt(), 0x25), makeGlow(0xFF4CC9F0.toInt(), 0x35)
@@ -191,6 +210,14 @@ class Gfx(context: Context) {
     val nebula9 = arrayOf(
         makeGlow(0xFF90A4AE.toInt(), 0x40), makeGlow(0xFF37474F.toInt(), 0x60),
         makeGlow(0xFF4FC3F7.toInt(), 0x30), makeGlow(0xFFB0BEC5.toInt(), 0x30)
+    )
+    val nebula11 = arrayOf(
+        makeGlow(0xFF26C6DA.toInt(), 0x40), makeGlow(0xFF006064.toInt(), 0x60),
+        makeGlow(0xFF80DEEA.toInt(), 0x28), makeGlow(0xFF1565C0.toInt(), 0x40)
+    )
+    val nebula12 = arrayOf(
+        makeGlow(0xFFFF4081.toInt(), 0x3C), makeGlow(0xFF7C4DFF.toInt(), 0x48),
+        makeGlow(0xFFE1BEE7.toInt(), 0x25), makeGlow(0xFF311B92.toInt(), 0x55)
     )
     val nebula10 = arrayOf(
         makeGlow(0xFFFFD54F.toInt(), 0x40), makeGlow(0xFFFF6E40.toInt(), 0x35),
@@ -976,6 +1003,100 @@ class Gfx(context: Context) {
                 drawGalaxy(c, x, y, r, t * 1.2f, 0xFFFFD54F.toInt(), 0xFFE040FB.toInt(), true)
                 starShape(c, x, y, r * 0.35f, t * 70f, Color.WHITE, 250)
             }
+            // ---- Dimension 11: Gezeiten
+            Levels.B_TIDEMOON -> {
+                circle(c, x, y, r, 0xFF4DD0E1.toInt())
+                val tide = 0.5f + 0.5f * sin(t * 1.3f)
+                circle(c, x, y + r * (0.55f - 0.25f * tide), r * 0.75f, 0xFF00838F.toInt(), 190)
+                circle(c, x - r * 0.3f, y - r * 0.35f, r * 0.18f, 0xFFB2EBF2.toInt(), 200)
+                circle(c, x + r * 0.25f, y - r * 0.1f, r * 0.12f, 0xFFB2EBF2.toInt(), 170)
+                ring(c, x, y, r * (1.12f + 0.08f * tide), 0xFF80DEEA.toInt(), r * 0.05f, 150)
+            }
+            Levels.B_WAVESTAR -> {
+                for (k in 0 until 4) {
+                    val f = ((t * 0.45f + k / 4f) % 1f)
+                    ring(c, x, y, r * (0.45f + f * 0.85f), 0xFF26C6DA.toInt(), r * 0.05f, (200 * (1f - f)).toInt())
+                }
+                starShape(c, x, y, r * 0.55f, t * 30f, 0xFF84FFFF.toInt(), 240)
+                circle(c, x, y, r * 0.22f, Color.WHITE)
+            }
+            Levels.B_CORAL -> {
+                for (k in 0 until 7) {
+                    val a = k * 0.8976f + t * 0.25f
+                    val len = r * (0.75f + 0.2f * sin(t * 2f + k))
+                    line.color = if (k % 2 == 0) 0xFFFF8A80.toInt() else 0xFFFFAB91.toInt(); line.alpha = 220; line.strokeWidth = r * 0.12f
+                    c.drawLine(x, y, x + cos(a) * len, y + sin(a) * len, line)
+                    circle(c, x + cos(a) * len, y + sin(a) * len, r * 0.11f, 0xFFFFCCBC.toInt(), 230)
+                }
+                circle(c, x, y, r * 0.38f, 0xFFFF7043.toInt())
+                circle(c, x, y, r * 0.18f, Color.WHITE, 220)
+            }
+            Levels.B_DEEPSEA -> {
+                circle(c, x, y, r, 0xFF004D60.toInt())
+                circle(c, x, y, r * 0.78f, 0xFF006978.toInt())
+                for (k in 0 until 5) {
+                    val by = y + r * 0.6f - ((t * 0.35f + k * 0.2f) % 1f) * r * 1.3f
+                    circle(c, x + sin(k * 2.3f + t) * r * 0.4f, by, r * (0.06f + k * 0.012f), 0xFFB2EBF2.toInt(), 170)
+                }
+                ring(c, x, y, r, 0xFF26C6DA.toInt(), r * 0.04f, 200)
+            }
+            Levels.B_MAELSTROM -> {
+                drawGalaxy(c, x, y, r, t * 2.2f, 0xFF00E5FF.toInt(), 0xFF1565C0.toInt(), true)
+                circle(c, x, y, r * 0.22f, 0xFF001E26.toInt())
+                ring(c, x, y, r * 0.24f, 0xFF84FFFF.toInt(), r * 0.04f, 220)
+            }
+            // ---- Dimension 12: Portalwelt
+            Levels.B_PORTAL -> {
+                ring(c, x, y, r * 0.95f, 0xFFFF4081.toInt(), r * 0.16f, 230)
+                ring(c, x, y, r * 0.95f, Color.WHITE, r * 0.04f, 160)
+                circle(c, x, y, r * 0.75f, 0xFF1A0033.toInt())
+                for (k in 0 until 3) {
+                    val f = ((t * 0.6f + k / 3f) % 1f)
+                    ring(c, x, y, r * 0.75f * (1f - f), 0xFF7C4DFF.toInt(), r * 0.04f, (200 * f).toInt())
+                }
+            }
+            Levels.B_TWINGATE -> {
+                for (side in 0 until 2) {
+                    val ox = if (side == 0) -r * 0.45f else r * 0.45f
+                    ring(c, x + ox, y, r * 0.48f, if (side == 0) 0xFFFF4081.toInt() else 0xFF7C4DFF.toInt(), r * 0.1f, 230)
+                    circle(c, x + ox, y, r * 0.36f, 0xFF12002A.toInt())
+                }
+                val a = t * 3f
+                circle(c, x + cos(a) * r * 0.45f, y + sin(a) * r * 0.2f, r * 0.12f, Color.WHITE, 230)
+            }
+            Levels.B_MIRRORCORE -> {
+                c.save(); c.translate(x, y); c.rotate(t * 25f)
+                for (k in 0 until 6) {
+                    c.save(); c.rotate(k * 60f)
+                    fill.color = if (k % 2 == 0) 0xFFE1BEE7.toInt() else 0xFFCE93D8.toInt(); fill.alpha = 230
+                    c.drawRect(-r * 0.18f, -r * 0.95f, r * 0.18f, -r * 0.3f, fill)
+                    c.restore()
+                }
+                c.restore()
+                circle(c, x, y, r * 0.42f, 0xFFF3E5F5.toInt())
+                circle(c, x, y, r * 0.2f, Color.WHITE)
+            }
+            Levels.B_LOOP -> {
+                for (k in 0 until 40) {
+                    val u = k / 40f * 6.2832f
+                    val a = u + t * 1.5f
+                    val px = x + r * 0.95f * cos(a) / (1f + sin(a) * sin(a))
+                    val py = y + r * 0.95f * sin(a) * cos(a) / (1f + sin(a) * sin(a))
+                    circle(c, px, py, r * 0.07f, if (k % 2 == 0) 0xFFFF4081.toInt() else 0xFF7C4DFF.toInt(), 230)
+                }
+                circle(c, x, y, r * 0.12f, Color.WHITE)
+            }
+            Levels.B_ZENITH -> {
+                for (k in 0 until 20) {
+                    val a = k * 0.31416f + t * 0.6f
+                    val len = r * (1.0f + 0.3f * sin(t * 3f + k * 1.7f))
+                    line.color = when (k % 4) { 0 -> 0xFFFF4081.toInt(); 1 -> 0xFF7C4DFF.toInt(); 2 -> 0xFF26C6DA.toInt(); else -> 0xFFFFD54F.toInt() }
+                    line.alpha = 220; line.strokeWidth = r * 0.06f
+                    c.drawLine(x + cos(a) * r * 0.5f, y + sin(a) * r * 0.5f, x + cos(a) * len, y + sin(a) * len, line)
+                }
+                circle(c, x, y, r * 0.55f, Color.WHITE, 240)
+                starShape(c, x, y, r * 0.45f, -t * 50f, 0xFFFFD54F.toInt(), 255)
+            }
             Levels.B_SOLARCORE -> {
                 for (k in 0 until 16) {
                     val a = k * 0.3927f + t * 0.5f
@@ -1025,7 +1146,60 @@ class Gfx(context: Context) {
                 shape(c, heartPath, x, y, r * 0.95f * p, 0f, 0xFF2A1B4D.toInt())
                 shape(c, heartPath, x, y, r * 0.45f * p, 0f, 0xFF9B5DE5.toInt(), 200)
             }
-            else -> drawPlanet(c, 0, 0, x, y, r, reduced)
+            else -> if (body >= Levels.B_PROC_FROM) drawProcBody(c, body - Levels.B_PROC_FROM, x, y, r, t) else drawPlanet(c, 0, 0, x, y, r, reduced)
+        }
+    }
+
+    /** Himmelskörper der Dimensionen 13–18: sechs Bauformen, jede mit eigenen Farben. */
+    private fun drawProcBody(c: Canvas, k: Int, x: Float, y: Float, r: Float, t: Float) {
+        val a = PROC_COL[k * 2]; val b = PROC_COL[k * 2 + 1]
+        when (k % 6) {
+            0 -> { // Gasriese mit Bändern
+                circle(c, x, y, r, b)
+                for (i in 0 until 5) {
+                    val yy = y - r * 0.7f + i * r * 0.35f
+                    val hw = sqrt(kotlin.math.max(0f, r * r - (yy - y) * (yy - y)))
+                    line.color = if (i % 2 == 0) a else Color.WHITE; line.alpha = if (i % 2 == 0) 200 else 60; line.strokeWidth = r * 0.16f
+                    val sh = sin(t * 0.8f + i) * r * 0.05f
+                    c.drawLine(x - hw * 0.95f + sh, yy, x + hw * 0.95f + sh, yy, line)
+                }
+                circle(c, x - r * 0.35f, y - r * 0.35f, r * 0.2f, Color.WHITE, 70)
+            }
+            1 -> { // Ringplanet
+                circle(c, x, y, r * 0.78f, a)
+                circle(c, x - r * 0.25f, y - r * 0.25f, r * 0.25f, Color.WHITE, 80)
+                rect.set(x - r * 1.35f, y - r * 0.32f, x + r * 1.35f, y + r * 0.32f)
+                stroke.color = b; stroke.alpha = 220; stroke.strokeWidth = r * 0.12f
+                c.drawOval(rect, stroke)
+                stroke.color = Color.WHITE; stroke.alpha = 90; stroke.strokeWidth = r * 0.04f
+                c.drawOval(rect, stroke)
+            }
+            2 -> { // Stern mit Strahlen
+                for (i in 0 until 12) {
+                    val an = i * 0.5236f + t * 0.4f
+                    val len = r * (1.0f + 0.25f * sin(t * 4f + i * 1.3f))
+                    line.color = if (i % 2 == 0) a else b; line.alpha = 220; line.strokeWidth = r * 0.08f
+                    c.drawLine(x + cos(an) * r * 0.55f, y + sin(an) * r * 0.55f, x + cos(an) * len, y + sin(an) * len, line)
+                }
+                circle(c, x, y, r * 0.62f, a)
+                circle(c, x, y, r * 0.35f, Color.WHITE, 230)
+            }
+            3 -> { // Spiralgalaxie
+                drawGalaxy(c, x, y, r, t * 1.4f, a, b, true)
+            }
+            4 -> { // Kristall
+                starShape(c, x, y, r, t * 20f, a, 230)
+                starShape(c, x, y, r * 0.6f, -t * 30f, b, 240)
+                circle(c, x, y, r * 0.18f, Color.WHITE)
+            }
+            else -> { // Nebel mit Wellenringen
+                for (i in 0 until 4) {
+                    val f = ((t * 0.4f + i / 4f) % 1f)
+                    ring(c, x, y, r * (0.3f + f), if (i % 2 == 0) a else b, r * 0.07f, (210 * (1f - f)).toInt())
+                }
+                circle(c, x, y, r * 0.3f, a)
+                starShape(c, x, y, r * 0.25f, t * 60f, Color.WHITE, 240)
+            }
         }
     }
 
@@ -1499,6 +1673,44 @@ class Gfx(context: Context) {
                 circle(c, x, y, 11f * s, col)
                 circle(c, x, y, 6f * s, Color.WHITE, 220)
             }
+            Skins.TIDE -> {
+                circle(c, x, y, 14f * s, col)
+                // Wasserspiegel hebt und senkt sich
+                val lvl = sin(t * 2.2f) * 4f * s
+                val rr = 14f * s
+                var yy = y + lvl
+                while (yy < y + rr) {
+                    val dy = yy - y
+                    val hw = sqrt(kotlin.math.max(0f, rr * rr - dy * dy))
+                    seg(c, x - hw, yy, x + hw, yy, sk.color2, 230, 2.4f * s)
+                    yy += 2f * s
+                }
+                for (k in 0 until 2) {
+                    val f = ((t * 0.8f + k * 0.5f) % 1f)
+                    ring(c, x, y, (15f + f * 9f) * s, sk.glow, 1.6f * s, (180 * (1f - f)).toInt())
+                }
+                circle(c, x - 4.5f * s, y - 5f * s, 3.5f * s, Color.WHITE, 120)
+            }
+            Skins.PORTAL -> {
+                ring(c, x, y, 13f * s, col, 5f * s, 240)
+                circle(c, x, y, 9.5f * s, 0xFF12002A.toInt())
+                for (k in 0 until 3) {
+                    val f = ((t * 1.2f + k / 3f) % 1f)
+                    ring(c, x, y, 9.5f * s * (1f - f), sk.color2, 1.5f * s, (220 * f).toInt())
+                }
+                val a = t * 4f
+                circle(c, x + cos(a) * 13f * s, y + sin(a) * 13f * s, 2.6f * s, Color.WHITE, 230)
+            }
+            Skins.INFINITY -> {
+                for (k in 0 until 18) {
+                    val a = k / 18f * 6.2832f + t * 2.5f
+                    val d = 1f + sin(a) * sin(a)
+                    val px = x + 18f * s * cos(a) / d
+                    val py = y + 18f * s * sin(a) * cos(a) / d
+                    circle(c, px, py, (if (k % 3 == 0) 3.4f else 2.2f) * s, if (k % 2 == 0) col else sk.color2, 235)
+                }
+                circle(c, x, y, 4f * s, Color.WHITE, 230)
+            }
             Skins.CROWN -> {
                 shape(c, crownPath, x, y, 18f * s, sin(t * 3f) * 8f, col)
                 circle(c, x, y - 2f * s, 3.5f * s, RED)
@@ -1648,6 +1860,22 @@ class Gfx(context: Context) {
                     val pulse = 1f + 0.25f * sin(t * 8f + i)
                     circle(c, x, y, (4f + 9f * f) * pulse, tr.color, (f * 70f).toInt())
                     circle(c, x, y, (2f + 4f * f) * pulse, Color.WHITE, (f * 230f).toInt())
+                }
+                Skins.T_WAVE -> {
+                    val dx = x - px; val dy = y - py
+                    val len = sqrt(dx * dx + dy * dy) + 0.001f
+                    val o = sin(i * 0.5f - t * 10f) * 9f * f
+                    circle(c, x - dy / len * o, y + dx / len * o, 1.5f + 4f * f, tr.color, (f * 230f).toInt())
+                }
+                Skins.T_CHECKER -> seg(c, px, py, x, y, if ((i / 3) % 2 == 0) tr.color else Color.WHITE, (f * 230f).toInt(), 3f + 6f * f)
+                Skins.T_SPARKLE -> if (i % 2 == 0) {
+                    val tw = 0.5f + 0.5f * sin(t * 12f + i * 1.7f)
+                    val ox = sin(i * 12.9898f) * 10f; val oy = cos(i * 78.233f) * 10f
+                    circle(c, x + ox * (1f - f), y + oy * (1f - f), (1f + 3f * f) * (0.6f + tw), tr.color, (f * 255f * tw).toInt())
+                }
+                Skins.T_RIBBON -> {
+                    seg(c, px, py, x, y, tr.color, (f * 150f).toInt(), 6f + 14f * f)
+                    seg(c, px, py, x, y, Color.WHITE, (f * 170f).toInt(), 1.5f + 3f * f)
                 }
                 Skins.T_MATRIX -> if (i % 2 == 0) {
                     val sz = 3f + 5f * f

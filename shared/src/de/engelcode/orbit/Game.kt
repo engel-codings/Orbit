@@ -22,8 +22,8 @@ import kotlin.random.Random
 class Game(context: Context) : World.Listener, Net.Listener {
 
     companion object {
-        const val VERSION_CODE = 23
-        const val VERSION_NAME = "1.5.2"
+        const val VERSION_CODE = 24
+        const val VERSION_NAME = "1.6.0"
         const val W = 1000f
 
         // Knopf-Stile
@@ -291,7 +291,7 @@ class Game(context: Context) : World.Listener, Net.Listener {
     private var achBadge = 0
     private var rankStr = ""
     private val dimTitles = Array(Levels.DIMS) { "" }
-    private val DIM_COL = intArrayOf(Gfx.ACCENT, 0xFFF15BB5.toInt(), 0xFF2EE5C8.toInt(), 0xFFFF9F1C.toInt(), 0xFF8FD3FF.toInt(), 0xFFE040FB.toInt(), 0xFF64FFDA.toInt(), 0xFFFF1744.toInt(), 0xFF90A4AE.toInt(), 0xFFFFD54F.toInt())
+    private val DIM_COL = intArrayOf(Gfx.ACCENT, 0xFFF15BB5.toInt(), 0xFF2EE5C8.toInt(), 0xFFFF9F1C.toInt(), 0xFF8FD3FF.toInt(), 0xFFE040FB.toInt(), 0xFF64FFDA.toInt(), 0xFFFF1744.toInt(), 0xFF90A4AE.toInt(), 0xFFFFD54F.toInt(), 0xFF26C6DA.toInt(), 0xFFFF4081.toInt()) + Gfx.DIM_EXTRA_COL
     private val dimBestStr = Array(Levels.DIMS) { "" }
     private val dimLockStr = Array(Levels.DIMS) { "" }
     private var missionBadge = 0
@@ -604,6 +604,9 @@ class Game(context: Context) : World.Listener, Net.Listener {
             8 -> showToast(L.t(L.DIM8_HINT))
             9 -> showToast(L.t(L.DIM9_HINT))
             10 -> showToast(L.t(L.DIM10_HINT))
+            11 -> showToast(L.t(L.DIM11_HINT))
+            12 -> showToast(L.t(L.DIM12_HINT))
+            in 13..18 -> showToast(L.t(L.DIM_EXTRA_HINT[runDim - 13]))
         }
         if (!save.redirectHint && (level == 0 || level >= 2)) {
             save.redirectHint = true; save.flush()
@@ -685,9 +688,9 @@ class Game(context: Context) : World.Listener, Net.Listener {
 
     private fun endlessTap(tx: Float, y: Float) {
         val mm = ttTop() + 330f + 70f
-        if (y > mm && y < mm + 260f + 285f) {
-            val row = if (y > mm + 285f) 1 else 0
-            if (row == 0 && y > mm + 260f) return
+        if (y > mm && y < mm + 260f + 2 * 285f) {
+            val row = ((y - mm) / 285f).toInt()
+            if ((y - mm) - row * 285f > 260f) return
             val k = ((tx - 40f) / 315f).toInt().coerceIn(0, 2) + row * 3
             sound.play(Sound.CLICK); startMode(k + 1)
             return
@@ -725,13 +728,13 @@ class Game(context: Context) : World.Listener, Net.Listener {
         gfx.text(c, L.t(L.MINI_MODES), W / 2f, mm + 45f, 40f, Gfx.ACCENT)
         for (k in 0 until MODE_N) {
             val x = 40f + (k % 3) * 315f; val y = mm + 70f + (k / 3) * 285f
-            val col = when (k) { 0, 4 -> Gfx.GOLD; 1 -> Gfx.ORANGE; 2 -> Gfx.GREEN; 3 -> Gfx.RED; else -> Gfx.ACCENT }
+            val col = when (k) { 0, 4, 6 -> Gfx.GOLD; 1 -> Gfx.ORANGE; 2 -> Gfx.GREEN; 3, 8 -> Gfx.RED; else -> Gfx.ACCENT }
             gfx.glass(c, x, y, x + 290f, y + 260f, 36f, border = col)
-            gfx.icon(c, when (k) { 0 -> Gfx.I_CROWN; 1, 5 -> Gfx.I_SPEED; 2 -> Gfx.I_HEART; 3 -> Gfx.I_SHIELD; else -> Gfx.I_CROWN }, x + 145f, y + 50f, 24f, col)
-            if (k >= 3) gfx.text(c, L.t(L.NEW_TAG), x + 250f, y + 40f, 20f, Gfx.GOLD, maxW = 70f)
+            gfx.icon(c, when (k) { 0 -> Gfx.I_CROWN; 1, 5 -> Gfx.I_SPEED; 2 -> Gfx.I_HEART; 3, 8 -> Gfx.I_SHIELD; 6 -> Gfx.I_TARGET; 7 -> Gfx.I_GLOBE; else -> Gfx.I_CROWN }, x + 145f, y + 50f, 24f, col)
+            if (k >= 6) gfx.text(c, L.t(L.NEW_TAG), x + 250f, y + 40f, 20f, Gfx.GOLD, maxW = 70f)
             gfx.text(c, L.t(L.MODE_NAMES[k]), x + 145f, y + 112f, 32f, Color.WHITE, maxW = 260f)
             for ((li, ln) in wrap(L.t(L.MODE_DESC[k]), 24f, 255f).take(2).withIndex()) gfx.text(c, ln, x + 145f, y + 152f + li * 30f, 24f, Gfx.DIM, false, maxW = 265f)
-            val idx = when (k) { 0 -> 0; 1 -> 1; 3 -> 3; 4 -> 4; 5 -> 5; else -> -1 }
+            val idx = when (k) { 2 -> -1; else -> k }
             if (idx >= 0 && save.modeBest[idx] > 0) gfx.text(c, L.f(L.MODE_RECORD, when (k) { 1, 5 -> fmtTime(save.modeBest[idx] / 1000f); 4 -> "★ " + save.modeBest[idx]; else -> save.modeBest[idx].toString() }), x + 145f, y + 215f, 24f, Gfx.GOLD, false, maxW = 260f)
         }
         for (d in 0 until Levels.DIMS) {
@@ -771,17 +774,27 @@ class Game(context: Context) : World.Listener, Net.Listener {
     private var modeStr = ""
     private var modeShown = -1
     private var survBase = 1f
-    private val MODE_N = 6
+    private val MODE_N = 9
+    private var modeEnd = false
 
     private fun startMode(m: Int) {
         mode = m
         startRun(0, 0L, 1)
+        if (m == 8 || m == 9) {
+            // Zufall: eine zufällige freigeschaltete Dimension · Hardcore: die höchste freigeschaltete
+            val maxDim = Levels.DIM_UNLOCK.indexOfLast { it <= save.levelDone } + 1
+            val d = if (m == 8) kotlin.random.Random.nextInt(1, maxDim + 1) else maxDim
+            startRun(0, 0L, d)
+            showToast(L.f(L.DIMENSION, d) + ": " + L.t(L.DIM_NAMES[d - 1]))
+        }
         mode = m
+        modeEnd = false
         modeT = when (m) { 1 -> 60f; 5 -> 45f; else -> 0f }
         modeShown = -1; modeTime = 0f
         // Mini-Modi ohne Sterben – außer Überleben, dort zählt jeder Fehler
-        world.zen = m != 4
+        world.zen = m < 4 || m == 5 || m == 6
         world.starRain = m == 5
+        if (m == 9) world.shield = false   // Hardcore: kein Schild, kein Pardon
         survBase = world.speedMul
     }
 
@@ -792,8 +805,13 @@ class Game(context: Context) : World.Listener, Net.Listener {
         val best: Boolean
         val ms = (modeTime * 1000f).toInt()
         when (m) {
-            1, 4 -> {
-                val k = if (m == 1) 0 else 3
+            7 -> {
+                best = world.perfects > save.modeBest[6]
+                if (best) save.modeBest[6] = world.perfects
+                result = L.f(L.MODE_RESULT_PERFECT, world.perfects)
+            }
+            1, 4, 8, 9 -> {
+                val k = when (m) { 1 -> 0; 4 -> 3; 8 -> 7; else -> 8 }
                 best = world.score > save.modeBest[k]
                 if (best) save.modeBest[k] = world.score
                 result = L.f(L.MODE_RESULT_RUSH, world.score)
@@ -828,13 +846,15 @@ class Game(context: Context) : World.Listener, Net.Listener {
             2 -> if (world.captures >= 25) finishMode()
             6 -> if (world.captures >= 50) finishMode()
             4 -> world.speedMul = survBase * (1f + 0.6f * min(modeTime, 150f) / 150f)
+            9 -> world.speedMul = survBase * (1f + 0.8f * min(modeTime, 120f) / 120f)
+            7 -> if (modeEnd) finishMode()
         }
     }
 
     private fun drawModeHud(c: Canvas) {
         if (mode == 0 || mode == 3) return
         val v = if (mode == 1 || mode == 5) modeT.coerceAtLeast(0f) else modeTime
-        val ds = (v * 10f).toInt() * 1000 + world.captures + world.runStars * 7
+        val ds = (v * 10f).toInt() * 1000 + world.captures + world.runStars * 7 + world.perfects * 13
         if (ds != modeShown) {
             modeShown = ds
             modeStr = when (mode) {
@@ -842,15 +862,17 @@ class Game(context: Context) : World.Listener, Net.Listener {
                 2 -> fmtTime(v) + "  ·  " + world.captures + "/25"
                 6 -> fmtTime(v) + "  ·  " + world.captures + "/50"
                 5 -> fmtTime(v) + "  ·  ★ " + world.runStars
+                7 -> L.f(L.MODE_HUD_PERFECT, world.perfects)
+                8 -> fmtTime(v) + "  ·  D" + runDim
                 else -> { val m10 = (world.speedMul / survBase * 10f).toInt(); fmtTime(v) + "  ·  x" + (m10 / 10) + "." + (m10 % 10) }
             }
         }
-        val col = when (mode) { 1, 5 -> Gfx.GOLD; 4 -> Gfx.RED; else -> Gfx.ORANGE }
+        val col = when (mode) { 1, 5, 7 -> Gfx.GOLD; 4, 9 -> Gfx.RED; 8 -> Gfx.ACCENT; else -> Gfx.ORANGE }
         gfx.glass(c, W / 2f - 210f, 320f, W / 2f + 210f, 410f, 40f, border = col)
         gfx.text(c, modeStr, W / 2f, 380f, 40f, col, maxW = 390f)
     }
 
-    // Fähigkeitenbaum (37 Knoten): x, Eltern, Preis, Typ, Wert – Zeilen ergeben sich aus SK_ROWS
+    // Fähigkeitenbaum (48 Knoten): x, Eltern, Preis, Typ, Wert – Zeilen ergeben sich aus SK_ROWS
     private val SK_DEF = arrayOf(
         intArrayOf(500, -1, 300, 0, 4),
         intArrayOf(220, 0, 600, 1, 6), intArrayOf(500, 0, 600, 2, 4), intArrayOf(780, 0, 600, 3, 15),
@@ -863,14 +885,19 @@ class Game(context: Context) : World.Listener, Net.Listener {
         intArrayOf(320, 27, 9000, 11, 25), intArrayOf(500, 28, 9500, 2, 6), intArrayOf(680, 29, 9000, 9, 20),
         intArrayOf(500, 31, 15000, 13, 0),
         intArrayOf(300, 33, 20000, 1, 15), intArrayOf(700, 33, 20000, 0, 6),
-        intArrayOf(500, 34, 30000, 8, 100)
+        intArrayOf(500, 34, 30000, 8, 100),
+        // 1.6: neue Spitze des Baums
+        intArrayOf(250, 36, 35000, 9, 20), intArrayOf(500, 36, 38000, 11, 25), intArrayOf(750, 36, 35000, 12, 2),
+        intArrayOf(150, 37, 45000, 1, 15), intArrayOf(400, 37, 45000, 2, 6), intArrayOf(600, 38, 45000, 7, 6), intArrayOf(850, 39, 45000, 5, 3),
+        intArrayOf(280, 40, 55000, 10, 1), intArrayOf(500, 42, 60000, 6, 30), intArrayOf(720, 43, 55000, 1, 20),
+        intArrayOf(500, 45, 80000, 13, 0)
     )
-    private val SK_ROWS = intArrayOf(1, 3, 5, 4, 5, 4, 5, 3, 3, 1, 2, 1)
+    private val SK_ROWS = intArrayOf(1, 3, 5, 4, 5, 4, 5, 3, 3, 1, 2, 1, 3, 4, 3, 1)
     private val SK_ROW = IntArray(SK_DEF.size).also { r -> var i = 0; for ((row, n) in SK_ROWS.withIndex()) repeat(n) { r[i++] = row } }
     private val SK_STEP = 210f
     private var skSel = -1
     private var skScroll = 0f
-    private val roman = arrayOf("", " I", " II", " III", " IV", " V", " VI")
+    private val roman = arrayOf("", " I", " II", " III", " IV", " V", " VI", " VII", " VIII", " IX", " X")
 
     private fun skMaxScroll() = max(0f, (SK_ROWS.size - 1) * SK_STEP - (H - 700f))
     private fun skY(i: Int) = H - 340f - SK_ROW[i] * SK_STEP + skScroll
@@ -882,7 +909,7 @@ class Game(context: Context) : World.Listener, Net.Listener {
         var n = 0
         for (k in 0..i) if (SK_DEF[k][3] == t) n++
         val total = SK_DEF.count { it[3] == t }
-        return L.t(L.SK_TYPE_NAMES[t]) + if (total > 1) roman[min(n, 6)] else ""
+        return L.t(L.SK_TYPE_NAMES[t]) + if (total > 1) roman[min(n, 10)] else ""
     }
 
     private fun skDesc(i: Int): String {
@@ -1876,6 +1903,7 @@ class Game(context: Context) : World.Listener, Net.Listener {
     override fun onLaunch() = sound.play(Sound.LAUNCH, 1f, 0.6f)
 
     override fun onCapture(perfect: Boolean, streak: Int) {
+        if (mode == 7 && !perfect) modeEnd = true   // Präzision: die erste nicht perfekte Landung beendet den Lauf
         sound.play(Sound.CAPTURE, 1f + 0.1f * min(streak, 6))
         mission(Missions.PLANETS, 1)
         if (perfect) mission(Missions.PERFECTS, 1)
@@ -1934,7 +1962,7 @@ class Game(context: Context) : World.Listener, Net.Listener {
         sound.vibrate(160)
         commitRun()
         if (versus) { Net.report(world.score, true); go(Screen.VSRESULT); return }
-        if (mode == 1 || mode == 4 || mode == 5) { finishMode(); return }
+        if (mode == 1 || mode == 4 || mode == 5 || mode >= 7) { finishMode(); return }
         if (mode == 2 || mode == 6) { mode = 0 }
         if (ttCourse >= 0) {
             ttTime += 5f
@@ -2141,7 +2169,7 @@ class Game(context: Context) : World.Listener, Net.Listener {
                     Screen.FRIENDS -> shopScroll = clampList(scrollStart - (y - downY), Net.friends.size, FR_TOP, FR_STEP)
                     Screen.SKILLS -> skScroll = (scrollStart + (y - downY)).coerceIn(0f, skMaxScroll())
                     Screen.CHANGELOG -> shopScroll = (scrollStart - (y - downY)).coerceIn(0f, max(0f, logH - H + 300f))
-                    Screen.ENDLESS_SEL -> shopScroll = (scrollStart - (y - downY)).coerceIn(0f, max(0f, ttTop() + 1045f - H))
+                    Screen.ENDLESS_SEL -> shopScroll = (scrollStart - (y - downY)).coerceIn(0f, max(0f, ttTop() + 1330f - H))
                     Screen.CHAT, Screen.DM -> shopScroll = (scrollStart + (y - downY)).coerceIn(0f, max(0f, chatTotalH - (H - 330f - 200f)))
                     else -> shopScroll = clampShop(scrollStart - (y - downY))
                 }
@@ -2281,8 +2309,8 @@ class Game(context: Context) : World.Listener, Net.Listener {
             bRow[4].id -> { save.showFps = !save.showFps; save.flush() }
             bRow[5].id -> { save.gfx = (save.gfx + 1) % 3; world.quality = save.gfx; save.flush() }
             bRow[8].id -> Platform.showInstall()
-            bRow[7].id -> { save.musicTrack = (save.musicTrack + 1) % 8; save.flush(); sound.syncMusic() }
-            bBgStyle.id -> { save.bgStyle = (save.bgStyle + 1) % 9; save.flush(); world.bgStyle = save.bgStyle }
+            bRow[7].id -> { save.musicTrack = (save.musicTrack + 1) % 10; save.flush(); sound.syncMusic() }
+            bBgStyle.id -> { save.bgStyle = (save.bgStyle + 1) % 13; save.flush(); world.bgStyle = save.bgStyle }
             bPcMode.id -> { save.pcMode = !save.pcMode; save.flush(); Platform.setPcMode(save.pcMode, L.cur, true); showToast(L.t(if (save.pcMode) L.PC_ON else L.PC_OFF)) }
             bLogSet.id, bSideLog.id -> { shopScroll = 0f; go(Screen.CHANGELOG) }
             bSideBoard.id -> { fromSide = true; go(Screen.LEADER) }
@@ -2686,7 +2714,7 @@ class Game(context: Context) : World.Listener, Net.Listener {
         dim(c, 150)
         gfx.roundRect(c, -10f, -10f, W + 10f, 205f, 0f, Gfx.BG, 235)
         drawBtn(c, bBack)
-        gfx.text(c, title, W / 2f, 132f, 54f, Color.WHITE, maxW = 560f)
+        gfx.text(c, title, W / 2f, 132f, 54f, Color.WHITE, maxW = 430f)
     }
 
     // ---------------------------------------------------------------- Menü
@@ -3205,7 +3233,7 @@ class Game(context: Context) : World.Listener, Net.Listener {
                     gfx.text(c, "+" + achRewardStr[i], 865f, y + 102f, 36f, Gfx.BG)
                 }
                 else -> {
-                    gfx.starShape(c, 840f, y + 60f, 15f, 0f, Gfx.GOLD)
+                    gfx.starShape(c, 925f - gfx.textWidth(achRewardStr[i], 32f) - 22f, y + 60f, 15f, 0f, Gfx.GOLD)
                     gfx.text(c, achRewardStr[i], 925f, y + 72f, 32f, Gfx.GOLD, align = Paint.Align.RIGHT)
                 }
             }

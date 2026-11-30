@@ -48,7 +48,7 @@ class Save(context: Context) {
     var skillTreeL: Long = p.getLong("skillTreeL", 0L)
     var bgStyle = p.getInt("bgStyle", 0)
     var pcMode = p.getBoolean("pcMode", false)
-    val modeBest = IntArray(6) { p.getInt("mode$it", 0) }
+    val modeBest = IntArray(9) { p.getInt("mode$it", 0) }
     var ownedTrails2 = p.getInt("ownedTrails2", 0)
     var achClaimed2 = p.getLong("achClaimed2L", 0L)
     var loginDays = p.getInt("loginDays", 0)
@@ -150,7 +150,7 @@ class Save(context: Context) {
         p.edit()
             .putInt("best", best).putInt("stars", stars)
             .putInt("skin", skin).putInt("trail", trail)
-            .putLong("ownedSkinsL", ownedSkins).putLong("ownedSkins2L", ownedSkins2).putInt("avatar", avatar).putBoolean("photoPub", photoPub).putInt("weekId", weekId).putInt("weekBest", weekBest).putString("lt", levelTimes.entries.joinToString(",") { "${it.key}:${it.value}" }).putInt("bestCombo", bestCombo).putInt("skillTree", skillTree).putLong("skillTreeL", skillTreeL).putInt("bgStyle", bgStyle).putInt("mode0", modeBest[0]).putInt("mode1", modeBest[1]).putInt("mode2", modeBest[2]).putInt("mode3", modeBest[3]).putInt("mode4", modeBest[4]).putInt("mode5", modeBest[5]).putInt("ownedTrails", ownedTrails).putInt("ownedTrails2", ownedTrails2).putLong("achClaimed2L", achClaimed2).putInt("loginDays", loginDays)
+            .putLong("ownedSkinsL", ownedSkins).putLong("ownedSkins2L", ownedSkins2).putInt("avatar", avatar).putBoolean("photoPub", photoPub).putInt("weekId", weekId).putInt("weekBest", weekBest).putString("lt", levelTimes.entries.joinToString(",") { "${it.key}:${it.value}" }).putInt("bestCombo", bestCombo).putInt("skillTree", skillTree).putLong("skillTreeL", skillTreeL).putInt("bgStyle", bgStyle).putInt("mode0", modeBest[0]).putInt("mode1", modeBest[1]).putInt("mode2", modeBest[2]).putInt("mode3", modeBest[3]).putInt("mode4", modeBest[4]).putInt("mode5", modeBest[5]).putInt("mode6", modeBest[6]).putInt("mode7", modeBest[7]).putInt("mode8", modeBest[8]).putInt("ownedTrails", ownedTrails).putInt("ownedTrails2", ownedTrails2).putLong("achClaimed2L", achClaimed2).putInt("loginDays", loginDays)
             .putInt("lang", lang)
             .putInt("revives", revives).putInt("shieldStarts", shieldStarts)
             .putInt("levelDone", levelDone).putString("crowns", sb.toString())
@@ -165,7 +165,7 @@ class Save(context: Context) {
             .putInt("upg0", upg[0]).putInt("upg1", upg[1]).putInt("upg2", upg[2]).putInt("upg3", upg[3]).putInt("upg4", upg[4])
             .putLong("tt0", ttBest[0]).putLong("tt1", ttBest[1]).putLong("tt2", ttBest[2]).putLong("tt3", ttBest[3]).putInt("ttDone", ttDone)
             .putInt("redirects", redirects).putInt("skips", skips).putInt("worms", worms).putBoolean("redirectHint", redirectHint)
-            .putInt("bestD1", bestDim[0]).putInt("bestD2", bestDim[1]).putInt("bestD3", bestDim[2]).putInt("bestD4", bestDim[3]).putInt("bestD5", bestDim[4]).putInt("bestD6", bestDim[5]).putInt("bestD7", bestDim[6]).putInt("bestD8", bestDim[7]).putInt("bestD9", bestDim[8]).putInt("bestD10", bestDim[9])
+            .putInt("bestD1", bestDim[0]).putInt("bestD2", bestDim[1]).putInt("bestD3", bestDim[2]).putInt("bestD4", bestDim[3]).putInt("bestD5", bestDim[4]).putInt("bestD6", bestDim[5]).putInt("bestD7", bestDim[6]).putInt("bestD8", bestDim[7]).putInt("bestD9", bestDim[8]).putInt("bestD10", bestDim[9]).putInt("bestD11", bestDim[10]).putInt("bestD12", bestDim[11]).putInt("bestD13", bestDim[12]).putInt("bestD14", bestDim[13]).putInt("bestD15", bestDim[14]).putInt("bestD16", bestDim[15]).putInt("bestD17", bestDim[16]).putInt("bestD18", bestDim[17])
             .putInt("challengesDone", challengesDone).putInt("spins", spins)
             .putLong("challengeDay", challengeDay).putLong("wheelDay", wheelDay)
             .putInt("games", games).putInt("planets", planets)
