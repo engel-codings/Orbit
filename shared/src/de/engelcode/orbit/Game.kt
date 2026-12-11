@@ -23,7 +23,7 @@ class Game(context: Context) : World.Listener, Net.Listener {
 
     companion object {
         const val VERSION_CODE = 24
-        const val VERSION_NAME = "1.6.0"
+        const val VERSION_NAME = "1.7.0"
         const val W = 1000f
 
         // Knopf-Stile
@@ -132,7 +132,7 @@ class Game(context: Context) : World.Listener, Net.Listener {
     private val bWReg = Btn(77, "", S_GLASS)
     private val bWLang = Btn(78, "", S_ROUND, Gfx.I_GLOBE)
     private val bWGoogle = Btn(79, "", S_GLASS)
-    private val welcomeBtns = arrayOf(bWGuest, bWLogin, bWReg, bWLang, bWGoogle)
+    private val welcomeBtns = arrayOf(bWLogin, bWReg, bWLang, bWGoogle)
     private val bProfile = Btn(80, "", S_ROUND, Gfx.I_CROWN)
     private val bPName = Btn(81, "", S_GLASS)
     private val bPAvatar = Btn(82, "", S_GLASS)
@@ -1308,8 +1308,7 @@ class Game(context: Context) : World.Listener, Net.Listener {
         drawBtn(c, bWLogin); drawBtn(c, bWReg); drawBtn(c, bWGoogle); drawBtn(c, bWLang)
         gfx.text(c, L.LANG_NAMES[L.cur], W - 95f, 205f, 22f, Gfx.DIM, false, maxW = 180f)
         gfx.text(c, L.t(L.WELCOME_ACC), cx, H * 0.40f + 460f, 26f, Gfx.DIM, false, maxW = 860f)
-        drawBtn(c, bWGuest)
-        gfx.text(c, L.t(L.WELCOME_GUEST), cx, H * 0.40f + 685f, 26f, Gfx.DIM, false, maxW = 860f)
+        gfx.text(c, L.t(L.WELCOME_GUEST), cx, H * 0.40f + 480f, 26f, Gfx.DIM, false, maxW = 860f)
         if (Net.busy) gfx.text(c, L.t(L.NET_LOADING), cx, H * 0.40f + 760f, 30f, Gfx.ACCENT)
     }
 

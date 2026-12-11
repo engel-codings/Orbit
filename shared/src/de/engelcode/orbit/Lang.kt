@@ -264,7 +264,7 @@ object L {
     val NET_GOOGLE = a("Konto gilt auf iPhone und Android", "Account works on iPhone and Android", "Аккаунт работает на iPhone и Android")
     val GUEST_PLAY = a("ALS GAST SPIELEN", "PLAY AS GUEST", "ИГРАТЬ КАК ГОСТЬ")
     val WELCOME_Q = a("Wie möchtest du spielen?", "How do you want to play?", "Как ты хочешь играть?")
-    val WELCOME_GUEST = a("Gast: zufälliger Name – du kannst dich später registrieren", "Guest: random name – you can register later", "Гость: случайное имя – зарегистрироваться можно позже")
+    val WELCOME_GUEST = a("Ein EngelCode-Konto für Orbit, den EngelCode Hub und alle Spiele", "One EngelCode account for Orbit, EngelCode Hub and all games", "Один аккаунт EngelCode для Orbit, EngelCode Hub и всех игр")
     val WELCOME_ACC = a("Konto: Spielstand auf iPhone & Android, Freunde und Duelle", "Account: progress on iPhone & Android, friends and duels", "Аккаунт: прогресс на iPhone и Android, друзья и дуэли")
     val NET_GUEST_ACC = a("Gast-Konto – registriere dich, um alles zu sichern", "Guest account – register to keep everything", "Гостевой аккаунт – зарегистрируйся, чтобы всё сохранить")
     val NET_FRIENDS_NEED = a("Für Freunde brauchst du ein Konto", "You need an account for friends", "Для друзей нужен аккаунт")

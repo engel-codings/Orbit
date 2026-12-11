@@ -44,8 +44,8 @@ object Net {
     val active get() = pid.isNotEmpty() && token.isNotEmpty()
     /** Richtiges Konto mit E-Mail. */
     val loggedIn get() = pid.isNotEmpty() && !guest
-    /** Start-Auswahl erledigt (Gast gewählt oder angemeldet). */
-    val chosen get() = loggedIn || guestChosen
+    /** Start-Auswahl erledigt: ab 1.7 nur mit EngelCode-Konto (keine Gast-Konten mehr). */
+    val chosen get() = loggedIn
     private var store: ((String, String) -> Unit)? = null
 
     private var getter: ((String) -> String)? = null
@@ -867,12 +867,7 @@ object Net {
     // ------------------------------------------------------------------ Takt
 
     fun update(dt: Float, watchInvites: Boolean) {
-        if (pid.isEmpty()) {
-            if (!guestChosen) return
-            guestRetry -= dt
-            if (guestRetry <= 0f && !busy) createGuest()
-            return
-        }
+        if (pid.isEmpty()) return // keine neuen Gast-Konten mehr
         if (Platform.now() > tokenExp - 300_000L) { refreshToken(); if (token.isEmpty()) return }
         if (inQueue) {
             queueTime += dt
